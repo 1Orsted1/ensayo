@@ -16,6 +16,8 @@ abstract class PieceLogInput with _$PieceLogInput {
 @freezed
 abstract class PieceLog with _$PieceLog {
   const factory PieceLog({
+    /// Null only on a new log that hasn't been saved yet.
+    int? id,
     required int sessionId,
     int? songId,
     required String pieceTitle,

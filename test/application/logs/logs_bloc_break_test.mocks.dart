@@ -3,11 +3,13 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i4;
+import 'dart:async' as _i5;
 
-import 'package:ensayo/domain/session/i_session_facade.dart' as _i3;
-import 'package:ensayo/domain/session/piece_log.dart' as _i5;
+import 'package:ensayo/domain/session/i_session_facade.dart' as _i4;
+import 'package:ensayo/domain/session/piece_log.dart' as _i3;
+import 'package:ensayo/domain/session/piece_mood.dart' as _i8;
 import 'package:ensayo/domain/session/practice_session.dart' as _i2;
+import 'package:ensayo/domain/session/session_details.dart' as _i7;
 import 'package:ensayo/domain/session/session_summary.dart' as _i6;
 import 'package:mockito/mockito.dart' as _i1;
 
@@ -32,76 +34,121 @@ class _FakePracticeSession_0 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
+class _FakePieceLog_1 extends _i1.SmartFake implements _i3.PieceLog {
+  _FakePieceLog_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
 /// A class which mocks [ISessionFacade].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockISessionFacade extends _i1.Mock implements _i3.ISessionFacade {
+class MockISessionFacade extends _i1.Mock implements _i4.ISessionFacade {
   @override
-  _i4.Future<_i2.PracticeSession?> getUnfinishedSession() =>
+  _i5.Future<_i2.PracticeSession?> getUnfinishedSession() =>
       (super.noSuchMethod(
             Invocation.method(#getUnfinishedSession, []),
-            returnValue: _i4.Future<_i2.PracticeSession?>.value(),
-            returnValueForMissingStub: _i4.Future<_i2.PracticeSession?>.value(),
+            returnValue: _i5.Future<_i2.PracticeSession?>.value(),
+            returnValueForMissingStub: _i5.Future<_i2.PracticeSession?>.value(),
           )
-          as _i4.Future<_i2.PracticeSession?>);
+          as _i5.Future<_i2.PracticeSession?>);
 
   @override
-  _i4.Future<_i2.PracticeSession> startSession(DateTime? at) =>
+  _i5.Future<_i2.PracticeSession> startSession(DateTime? at) =>
       (super.noSuchMethod(
             Invocation.method(#startSession, [at]),
-            returnValue: _i4.Future<_i2.PracticeSession>.value(
+            returnValue: _i5.Future<_i2.PracticeSession>.value(
               _FakePracticeSession_0(
                 this,
                 Invocation.method(#startSession, [at]),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i2.PracticeSession>.value(
+            returnValueForMissingStub: _i5.Future<_i2.PracticeSession>.value(
               _FakePracticeSession_0(
                 this,
                 Invocation.method(#startSession, [at]),
               ),
             ),
           )
-          as _i4.Future<_i2.PracticeSession>);
+          as _i5.Future<_i2.PracticeSession>);
 
   @override
-  _i4.Future<void> logPiece(_i5.PieceLog? log) =>
+  _i5.Future<void> logPiece(_i3.PieceLog? log) =>
       (super.noSuchMethod(
             Invocation.method(#logPiece, [log]),
-            returnValue: _i4.Future<void>.value(),
-            returnValueForMissingStub: _i4.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i4.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i4.Future<void> finishSession(int? id, DateTime? at) =>
+  _i5.Future<void> finishSession(int? id, DateTime? at) =>
       (super.noSuchMethod(
             Invocation.method(#finishSession, [id, at]),
-            returnValue: _i4.Future<void>.value(),
-            returnValueForMissingStub: _i4.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i4.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i4.Future<void> discardSession(int? id) =>
+  _i5.Future<void> discardSession(int? id) =>
       (super.noSuchMethod(
             Invocation.method(#discardSession, [id]),
-            returnValue: _i4.Future<void>.value(),
-            returnValueForMissingStub: _i4.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i4.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i4.Future<List<_i6.SessionSummary>> getFinishedSessions() =>
+  _i5.Future<List<_i6.SessionSummary>> getFinishedSessions() =>
       (super.noSuchMethod(
             Invocation.method(#getFinishedSessions, []),
-            returnValue: _i4.Future<List<_i6.SessionSummary>>.value(
+            returnValue: _i5.Future<List<_i6.SessionSummary>>.value(
               <_i6.SessionSummary>[],
             ),
             returnValueForMissingStub:
-                _i4.Future<List<_i6.SessionSummary>>.value(
+                _i5.Future<List<_i6.SessionSummary>>.value(
                   <_i6.SessionSummary>[],
                 ),
           )
-          as _i4.Future<List<_i6.SessionSummary>>);
+          as _i5.Future<List<_i6.SessionSummary>>);
+
+  @override
+  _i5.Future<_i7.SessionDetails?> getFinishedSessionDetails(int? sessionId) =>
+      (super.noSuchMethod(
+            Invocation.method(#getFinishedSessionDetails, [sessionId]),
+            returnValue: _i5.Future<_i7.SessionDetails?>.value(),
+            returnValueForMissingStub: _i5.Future<_i7.SessionDetails?>.value(),
+          )
+          as _i5.Future<_i7.SessionDetails?>);
+
+  @override
+  _i5.Future<_i3.PieceLog> updatePieceMood({
+    required int? logId,
+    required _i8.PieceMood? mood,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#updatePieceMood, [], {
+              #logId: logId,
+              #mood: mood,
+            }),
+            returnValue: _i5.Future<_i3.PieceLog>.value(
+              _FakePieceLog_1(
+                this,
+                Invocation.method(#updatePieceMood, [], {
+                  #logId: logId,
+                  #mood: mood,
+                }),
+              ),
+            ),
+            returnValueForMissingStub: _i5.Future<_i3.PieceLog>.value(
+              _FakePieceLog_1(
+                this,
+                Invocation.method(#updatePieceMood, [], {
+                  #logId: logId,
+                  #mood: mood,
+                }),
+              ),
+            ),
+          )
+          as _i5.Future<_i3.PieceLog>);
 }

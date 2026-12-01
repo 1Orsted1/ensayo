@@ -200,6 +200,17 @@ class _Translations$logs$es implements Translations$logs$en {
 	@override String get minutes => 'min';
 	@override String get loadFailure => 'No se pudieron cargar tus registros.';
 	@override String get retry => 'Intentar de nuevo';
+	@override String get detailTitle => 'Sesión';
+	@override String get detailEmpty => 'No se registraron piezas en esta sesión.';
+	@override String get detailUnavailable => 'Esta sesión no está disponible.';
+	@override String get detailLoadFailure => 'No se pudo cargar esta sesión.';
+	@override String get noMood => 'Sin estado de ánimo';
+	@override String get editMood => 'Editar estado de ánimo';
+	@override String get removeMood => 'Quitar estado de ánimo';
+	@override String get saveMood => 'Guardar';
+	@override String get cancelMoodEdit => 'Cancelar';
+	@override String get moodSaveFailure => 'No se pudo guardar el estado de ánimo. Tu elección se mantiene para que lo intentes de nuevo.';
+	@override String get backToLogs => 'Volver a Registros';
 }
 
 // Path: metronome
@@ -536,6 +547,17 @@ extension on TranslationsEs {
 			'logs.minutes' => 'min',
 			'logs.loadFailure' => 'No se pudieron cargar tus registros.',
 			'logs.retry' => 'Intentar de nuevo',
+			'logs.detailTitle' => 'Sesión',
+			'logs.detailEmpty' => 'No se registraron piezas en esta sesión.',
+			'logs.detailUnavailable' => 'Esta sesión no está disponible.',
+			'logs.detailLoadFailure' => 'No se pudo cargar esta sesión.',
+			'logs.noMood' => 'Sin estado de ánimo',
+			'logs.editMood' => 'Editar estado de ánimo',
+			'logs.removeMood' => 'Quitar estado de ánimo',
+			'logs.saveMood' => 'Guardar',
+			'logs.cancelMoodEdit' => 'Cancelar',
+			'logs.moodSaveFailure' => 'No se pudo guardar el estado de ánimo. Tu elección se mantiene para que lo intentes de nuevo.',
+			'logs.backToLogs' => 'Volver a Registros',
 			'metronome.title' => 'Metrónomo rápido',
 			'metronome.bpm' => ({required Object count}) => '${count} bpm',
 			'quickStartCard.startSession' => 'Iniciar sesión',

@@ -71,9 +71,9 @@ Dual-font Material 3 theme with full light/dark coverage. Light theme: `lib/pres
 
 ## Database Schema
 
-Six Drift tables: `Metrics` (streak/goal tracking), `PracticeLogs` (sessions with feelings), `Songs` (practice-plan pieces: title, composer, status, target BPM), `Tags` (seeded focus tags), `TagsAssigned` (songs↔tags join), and `Feelings`.
+Seven Drift tables: `Metrics` (one row holding the daily goal; the streak is computed), `PracticeSessions` (start/end time; `endedAt` null = in progress), `PracticeLogs` (one row per piece logged in a session: title snapshot, minutes, mood, tempo, note), `Songs` (practice-plan pieces: title, composer, status, target BPM), `Tags` (seeded focus tags), `TagsAssigned` (songs↔tags join), and `Feelings`.
 
-Schema version 2. Migrations live in `AppDatabase.migration` as `if (from < N)` steps; never edit a step that has shipped.
+Schema version 3. Migrations live in `AppDatabase.migration` as `if (from < N)` steps; never edit a step that has shipped.
 
 ## CI
 

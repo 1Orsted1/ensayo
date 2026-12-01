@@ -1,7 +1,9 @@
 import 'package:drift/drift.dart' as drift;
 import 'package:ensayo/domain/session/i_session_data_source.dart';
 import 'package:ensayo/domain/session/piece_log.dart';
+import 'package:ensayo/domain/session/piece_mood.dart';
 import 'package:ensayo/domain/session/practice_session.dart';
+import 'package:ensayo/domain/session/session_details.dart';
 import 'package:ensayo/domain/session/session_summary.dart';
 import 'package:ensayo/infra/app_database.dart' as db;
 import 'package:injectable/injectable.dart';
@@ -102,6 +104,76 @@ class SessionDataSourceImp implements ISessionDataSource {
         ),
     ];
   }
+
+  @override
+  Future<SessionDetails?> getFinishedSessionDetails(int sessionId) {
+    return dataBase.transaction(() async {
+      final session =
+          await (dataBase.select(dataBase.practiceSessions)
+                ..where((t) => t.id.equals(sessionId) & t.endedAt.isNotNull()))
+              .getSingleOrNull();
+      if (session == null) return null;
+
+      final logs =
+          await (dataBase.select(dataBase.practiceLogs)
+                ..where((t) => t.sessionId.equals(sessionId))
+                ..orderBy([
+                  (t) => drift.OrderingTerm.asc(t.loggedAt),
+                  (t) => drift.OrderingTerm.asc(t.id),
+                ]))
+              .get();
+      return SessionDetails(
+        session: PracticeSession(
+          id: session.id,
+          startedAt: session.startedAt,
+          endedAt: session.endedAt,
+          loggedSongIds: logs.map((log) => log.songId).whereType<int>().toSet(),
+          completedCount: logs.length,
+          lastLoggedAt: logs.isEmpty ? null : logs.last.loggedAt,
+        ),
+        logs: logs.map(_toPieceLog).toList(),
+      );
+    });
+  }
+
+  @override
+  Future<PieceLog> updatePieceMood({
+    required int logId,
+    required PieceMood? mood,
+  }) {
+    return dataBase.transaction(() async {
+      final finishedParent = dataBase.selectOnly(dataBase.practiceSessions)
+        ..addColumns([dataBase.practiceSessions.id])
+        ..where(dataBase.practiceSessions.endedAt.isNotNull());
+      // The parent check lives in the WHERE so a stale or active log can't
+      // be written even if it changed since the caller read it.
+      final rows =
+          await (dataBase.update(dataBase.practiceLogs)..where(
+                (t) =>
+                    t.id.equals(logId) & t.sessionId.isInQuery(finishedParent),
+              ))
+              .writeReturning(
+                db.PracticeLogsCompanion(mood: drift.Value(mood)),
+              );
+      if (rows.isEmpty) {
+        throw StateError('Log $logId is missing or its session is unfinished');
+      }
+      return _toPieceLog(rows.single);
+    });
+  }
+
+  /// Maps every stored field, including the row id, to the domain log.
+  PieceLog _toPieceLog(db.PracticeLog row) => PieceLog(
+    id: row.id,
+    sessionId: row.sessionId,
+    songId: row.songId,
+    pieceTitle: row.pieceTitle,
+    minutes: row.minutes,
+    mood: row.mood,
+    tempoBpm: row.tempoBpm,
+    note: row.note,
+    loggedAt: row.loggedAt,
+  );
 
   Future<db.PracticeSession?> _newestUnfinishedRow() {
     return (dataBase.select(dataBase.practiceSessions)

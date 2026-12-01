@@ -302,6 +302,39 @@ class Translations$logs$en {
 
 	/// en: 'Try again'
 	String get retry => 'Try again';
+
+	/// en: 'Session'
+	String get detailTitle => 'Session';
+
+	/// en: 'No pieces were logged in this session.'
+	String get detailEmpty => 'No pieces were logged in this session.';
+
+	/// en: 'This session isn't available.'
+	String get detailUnavailable => 'This session isn\'t available.';
+
+	/// en: 'Couldn't load this session.'
+	String get detailLoadFailure => 'Couldn\'t load this session.';
+
+	/// en: 'No mood'
+	String get noMood => 'No mood';
+
+	/// en: 'Edit mood'
+	String get editMood => 'Edit mood';
+
+	/// en: 'Remove mood'
+	String get removeMood => 'Remove mood';
+
+	/// en: 'Save'
+	String get saveMood => 'Save';
+
+	/// en: 'Cancel'
+	String get cancelMoodEdit => 'Cancel';
+
+	/// en: 'Couldn't save the mood. Your choice is kept, so you can try again.'
+	String get moodSaveFailure => 'Couldn\'t save the mood. Your choice is kept, so you can try again.';
+
+	/// en: 'Back to Logs'
+	String get backToLogs => 'Back to Logs';
 }
 
 // Path: metronome
@@ -768,6 +801,17 @@ extension on Translations {
 			'logs.minutes' => 'min',
 			'logs.loadFailure' => 'Couldn\'t load your logs.',
 			'logs.retry' => 'Try again',
+			'logs.detailTitle' => 'Session',
+			'logs.detailEmpty' => 'No pieces were logged in this session.',
+			'logs.detailUnavailable' => 'This session isn\'t available.',
+			'logs.detailLoadFailure' => 'Couldn\'t load this session.',
+			'logs.noMood' => 'No mood',
+			'logs.editMood' => 'Edit mood',
+			'logs.removeMood' => 'Remove mood',
+			'logs.saveMood' => 'Save',
+			'logs.cancelMoodEdit' => 'Cancel',
+			'logs.moodSaveFailure' => 'Couldn\'t save the mood. Your choice is kept, so you can try again.',
+			'logs.backToLogs' => 'Back to Logs',
 			'metronome.title' => 'Quick metronome',
 			'metronome.bpm' => ({required Object count}) => '${count} bpm',
 			'quickStartCard.startSession' => 'Start Session',

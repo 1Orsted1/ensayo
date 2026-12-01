@@ -162,7 +162,18 @@
     },
     "minutes": "min",
     "loadFailure": "Couldn't load your logs.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "detailTitle": "Session",
+    "detailEmpty": "No pieces were logged in this session.",
+    "detailUnavailable": "This session isn't available.",
+    "detailLoadFailure": "Couldn't load this session.",
+    "noMood": "No mood",
+    "editMood": "Edit mood",
+    "removeMood": "Remove mood",
+    "saveMood": "Save",
+    "cancelMoodEdit": "Cancel",
+    "moodSaveFailure": "Couldn't save the mood. Your choice is kept, so you can try again.",
+    "backToLogs": "Back to Logs"
   },
   "metronome": {
     "title": "Quick metronome",

@@ -6,6 +6,7 @@ import 'package:ensayo/presentation/plan/widgets/load_failure_view.dart';
 import 'package:ensayo/presentation/plan/widgets/muted_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class LogsScreen extends StatelessWidget {
   const LogsScreen({super.key});
@@ -35,8 +36,13 @@ class LogsScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 itemCount: state.sessions.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, index) =>
-                    SessionLogTile(summary: state.sessions[index]),
+                itemBuilder: (context, index) {
+                  final summary = state.sessions[index];
+                  return SessionLogTile(
+                    summary: summary,
+                    onTap: () => context.push('/logs/${summary.id}'),
+                  );
+                },
               );
           }
         },

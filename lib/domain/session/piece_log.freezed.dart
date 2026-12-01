@@ -280,7 +280,8 @@ as String?,
 /// @nodoc
 mixin _$PieceLog {
 
- int get sessionId; int? get songId; String get pieceTitle; int get minutes; PieceMood? get mood; int? get tempoBpm; String? get note; DateTime get loggedAt;
+/// Null only on a new log that hasn't been saved yet.
+ int? get id; int get sessionId; int? get songId; String get pieceTitle; int get minutes; PieceMood? get mood; int? get tempoBpm; String? get note; DateTime get loggedAt;
 /// Create a copy of PieceLog
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -291,16 +292,16 @@ $PieceLogCopyWith<PieceLog> get copyWith => _$PieceLogCopyWithImpl<PieceLog>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PieceLog&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.pieceTitle, pieceTitle) || other.pieceTitle == pieceTitle)&&(identical(other.minutes, minutes) || other.minutes == minutes)&&(identical(other.mood, mood) || other.mood == mood)&&(identical(other.tempoBpm, tempoBpm) || other.tempoBpm == tempoBpm)&&(identical(other.note, note) || other.note == note)&&(identical(other.loggedAt, loggedAt) || other.loggedAt == loggedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PieceLog&&(identical(other.id, id) || other.id == id)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.pieceTitle, pieceTitle) || other.pieceTitle == pieceTitle)&&(identical(other.minutes, minutes) || other.minutes == minutes)&&(identical(other.mood, mood) || other.mood == mood)&&(identical(other.tempoBpm, tempoBpm) || other.tempoBpm == tempoBpm)&&(identical(other.note, note) || other.note == note)&&(identical(other.loggedAt, loggedAt) || other.loggedAt == loggedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sessionId,songId,pieceTitle,minutes,mood,tempoBpm,note,loggedAt);
+int get hashCode => Object.hash(runtimeType,id,sessionId,songId,pieceTitle,minutes,mood,tempoBpm,note,loggedAt);
 
 @override
 String toString() {
-  return 'PieceLog(sessionId: $sessionId, songId: $songId, pieceTitle: $pieceTitle, minutes: $minutes, mood: $mood, tempoBpm: $tempoBpm, note: $note, loggedAt: $loggedAt)';
+  return 'PieceLog(id: $id, sessionId: $sessionId, songId: $songId, pieceTitle: $pieceTitle, minutes: $minutes, mood: $mood, tempoBpm: $tempoBpm, note: $note, loggedAt: $loggedAt)';
 }
 
 
@@ -311,7 +312,7 @@ abstract mixin class $PieceLogCopyWith<$Res>  {
   factory $PieceLogCopyWith(PieceLog value, $Res Function(PieceLog) _then) = _$PieceLogCopyWithImpl;
 @useResult
 $Res call({
- int sessionId, int? songId, String pieceTitle, int minutes, PieceMood? mood, int? tempoBpm, String? note, DateTime loggedAt
+ int? id, int sessionId, int? songId, String pieceTitle, int minutes, PieceMood? mood, int? tempoBpm, String? note, DateTime loggedAt
 });
 
 
@@ -328,9 +329,10 @@ class _$PieceLogCopyWithImpl<$Res>
 
 /// Create a copy of PieceLog
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sessionId = null,Object? songId = freezed,Object? pieceTitle = null,Object? minutes = null,Object? mood = freezed,Object? tempoBpm = freezed,Object? note = freezed,Object? loggedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? sessionId = null,Object? songId = freezed,Object? pieceTitle = null,Object? minutes = null,Object? mood = freezed,Object? tempoBpm = freezed,Object? note = freezed,Object? loggedAt = null,}) {
   return _then(_self.copyWith(
-sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as int,songId: freezed == songId ? _self.songId : songId // ignore: cast_nullable_to_non_nullable
 as int?,pieceTitle: null == pieceTitle ? _self.pieceTitle : pieceTitle // ignore: cast_nullable_to_non_nullable
 as String,minutes: null == minutes ? _self.minutes : minutes // ignore: cast_nullable_to_non_nullable
@@ -423,10 +425,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int sessionId,  int? songId,  String pieceTitle,  int minutes,  PieceMood? mood,  int? tempoBpm,  String? note,  DateTime loggedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  int sessionId,  int? songId,  String pieceTitle,  int minutes,  PieceMood? mood,  int? tempoBpm,  String? note,  DateTime loggedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PieceLog() when $default != null:
-return $default(_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_that.mood,_that.tempoBpm,_that.note,_that.loggedAt);case _:
+return $default(_that.id,_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_that.mood,_that.tempoBpm,_that.note,_that.loggedAt);case _:
   return orElse();
 
 }
@@ -444,10 +446,10 @@ return $default(_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int sessionId,  int? songId,  String pieceTitle,  int minutes,  PieceMood? mood,  int? tempoBpm,  String? note,  DateTime loggedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  int sessionId,  int? songId,  String pieceTitle,  int minutes,  PieceMood? mood,  int? tempoBpm,  String? note,  DateTime loggedAt)  $default,) {final _that = this;
 switch (_that) {
 case _PieceLog():
-return $default(_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_that.mood,_that.tempoBpm,_that.note,_that.loggedAt);case _:
+return $default(_that.id,_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_that.mood,_that.tempoBpm,_that.note,_that.loggedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -464,10 +466,10 @@ return $default(_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int sessionId,  int? songId,  String pieceTitle,  int minutes,  PieceMood? mood,  int? tempoBpm,  String? note,  DateTime loggedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  int sessionId,  int? songId,  String pieceTitle,  int minutes,  PieceMood? mood,  int? tempoBpm,  String? note,  DateTime loggedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _PieceLog() when $default != null:
-return $default(_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_that.mood,_that.tempoBpm,_that.note,_that.loggedAt);case _:
+return $default(_that.id,_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_that.mood,_that.tempoBpm,_that.note,_that.loggedAt);case _:
   return null;
 
 }
@@ -479,9 +481,11 @@ return $default(_that.sessionId,_that.songId,_that.pieceTitle,_that.minutes,_tha
 
 
 class _PieceLog implements PieceLog {
-  const _PieceLog({required this.sessionId, this.songId, required this.pieceTitle, required this.minutes, this.mood, this.tempoBpm, this.note, required this.loggedAt});
+  const _PieceLog({this.id, required this.sessionId, this.songId, required this.pieceTitle, required this.minutes, this.mood, this.tempoBpm, this.note, required this.loggedAt});
   
 
+/// Null only on a new log that hasn't been saved yet.
+@override final  int? id;
 @override final  int sessionId;
 @override final  int? songId;
 @override final  String pieceTitle;
@@ -501,16 +505,16 @@ _$PieceLogCopyWith<_PieceLog> get copyWith => __$PieceLogCopyWithImpl<_PieceLog>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PieceLog&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.pieceTitle, pieceTitle) || other.pieceTitle == pieceTitle)&&(identical(other.minutes, minutes) || other.minutes == minutes)&&(identical(other.mood, mood) || other.mood == mood)&&(identical(other.tempoBpm, tempoBpm) || other.tempoBpm == tempoBpm)&&(identical(other.note, note) || other.note == note)&&(identical(other.loggedAt, loggedAt) || other.loggedAt == loggedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PieceLog&&(identical(other.id, id) || other.id == id)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.songId, songId) || other.songId == songId)&&(identical(other.pieceTitle, pieceTitle) || other.pieceTitle == pieceTitle)&&(identical(other.minutes, minutes) || other.minutes == minutes)&&(identical(other.mood, mood) || other.mood == mood)&&(identical(other.tempoBpm, tempoBpm) || other.tempoBpm == tempoBpm)&&(identical(other.note, note) || other.note == note)&&(identical(other.loggedAt, loggedAt) || other.loggedAt == loggedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sessionId,songId,pieceTitle,minutes,mood,tempoBpm,note,loggedAt);
+int get hashCode => Object.hash(runtimeType,id,sessionId,songId,pieceTitle,minutes,mood,tempoBpm,note,loggedAt);
 
 @override
 String toString() {
-  return 'PieceLog(sessionId: $sessionId, songId: $songId, pieceTitle: $pieceTitle, minutes: $minutes, mood: $mood, tempoBpm: $tempoBpm, note: $note, loggedAt: $loggedAt)';
+  return 'PieceLog(id: $id, sessionId: $sessionId, songId: $songId, pieceTitle: $pieceTitle, minutes: $minutes, mood: $mood, tempoBpm: $tempoBpm, note: $note, loggedAt: $loggedAt)';
 }
 
 
@@ -521,7 +525,7 @@ abstract mixin class _$PieceLogCopyWith<$Res> implements $PieceLogCopyWith<$Res>
   factory _$PieceLogCopyWith(_PieceLog value, $Res Function(_PieceLog) _then) = __$PieceLogCopyWithImpl;
 @override @useResult
 $Res call({
- int sessionId, int? songId, String pieceTitle, int minutes, PieceMood? mood, int? tempoBpm, String? note, DateTime loggedAt
+ int? id, int sessionId, int? songId, String pieceTitle, int minutes, PieceMood? mood, int? tempoBpm, String? note, DateTime loggedAt
 });
 
 
@@ -538,9 +542,10 @@ class __$PieceLogCopyWithImpl<$Res>
 
 /// Create a copy of PieceLog
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sessionId = null,Object? songId = freezed,Object? pieceTitle = null,Object? minutes = null,Object? mood = freezed,Object? tempoBpm = freezed,Object? note = freezed,Object? loggedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? sessionId = null,Object? songId = freezed,Object? pieceTitle = null,Object? minutes = null,Object? mood = freezed,Object? tempoBpm = freezed,Object? note = freezed,Object? loggedAt = null,}) {
   return _then(_PieceLog(
-sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int?,sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as int,songId: freezed == songId ? _self.songId : songId // ignore: cast_nullable_to_non_nullable
 as int?,pieceTitle: null == pieceTitle ? _self.pieceTitle : pieceTitle // ignore: cast_nullable_to_non_nullable
 as String,minutes: null == minutes ? _self.minutes : minutes // ignore: cast_nullable_to_non_nullable

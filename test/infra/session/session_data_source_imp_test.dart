@@ -71,4 +71,93 @@ void main() {
       ),
     ]);
   });
+
+  // Design: Proposed saved-mood data source behavior test.
+  test(
+    'a finished session with all five moods and an empty one reads back '
+    'in logging order, and assign, change and clear touch only the mood',
+    () async {
+      final startedAt = DateTime(2026, 11, 18, 18);
+      final session = await dataSource.startSession(startedAt);
+      final moods = <PieceMood?>[...PieceMood.values, null];
+      for (final (index, mood) in moods.indexed) {
+        await dataSource.logPiece(
+          PieceLog(
+            sessionId: session.id,
+            songId: index + 1,
+            pieceTitle: 'Piece $index',
+            minutes: 5 + index,
+            mood: mood,
+            tempoBpm: 90 + index,
+            note: 'note $index',
+            loggedAt: startedAt.add(Duration(minutes: 5 * (index + 1))),
+          ),
+        );
+      }
+      final endedAt = DateTime(2026, 11, 18, 18, 40);
+      await dataSource.finishSession(session.id, endedAt);
+      final summariesBefore = await dataSource.getFinishedSessions();
+
+      final details = await dataSource.getFinishedSessionDetails(session.id);
+
+      expect(details, isNotNull);
+      expect(details!.session.id, session.id);
+      expect(details.session.startedAt, startedAt);
+      expect(details.session.endedAt, endedAt);
+      expect(details.logs.map((log) => log.mood), moods);
+      expect(details.logs.map((log) => log.pieceTitle), [
+        for (var i = 0; i < moods.length; i++) 'Piece $i',
+      ]);
+      expect(details.logs.every((log) => log.id != null), isTrue);
+      expect(
+        details.logs.map((log) => log.id).toSet(),
+        hasLength(moods.length),
+      );
+
+      final calm = details.logs[2];
+      final empty = details.logs[5];
+      final proud = details.logs[4];
+
+      // Assign a previously empty log.
+      final assigned = await dataSource.updatePieceMood(
+        logId: empty.id!,
+        mood: PieceMood.inspired,
+      );
+      expect(assigned, empty.copyWith(mood: PieceMood.inspired));
+
+      // Change an existing mood.
+      final changed = await dataSource.updatePieceMood(
+        logId: calm.id!,
+        mood: PieceMood.proud,
+      );
+      expect(changed, calm.copyWith(mood: PieceMood.proud));
+
+      // Clear a mood: the log stays.
+      final cleared = await dataSource.updatePieceMood(
+        logId: proud.id!,
+        mood: null,
+      );
+      expect(cleared, proud.copyWith(mood: null));
+
+      final after = await dataSource.getFinishedSessionDetails(session.id);
+      expect(after!.logs, [
+        for (final log in details.logs)
+          if (log.id == empty.id)
+            assigned
+          else if (log.id == calm.id)
+            changed
+          else if (log.id == proud.id)
+            cleared
+          else
+            log,
+      ]);
+      expect(after.session, details.session);
+      expect(await dataSource.getFinishedSessions(), summariesBefore);
+      expect(summariesBefore.single.pieceCount, moods.length);
+      expect(
+        summariesBefore.single.loggedMinutes,
+        [for (var i = 0; i < moods.length; i++) 5 + i].reduce((a, b) => a + b),
+      );
+    },
+  );
 }

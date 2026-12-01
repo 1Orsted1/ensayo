@@ -16,6 +16,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
 import 'application/logs/logs_bloc.dart' as _i61;
+import 'application/logs/session_log_detail_bloc.dart' as _i760;
 import 'application/metrics/metrics_cubit.dart' as _i600;
 import 'application/plan/plan_bloc.dart' as _i37;
 import 'application/session/session_bloc.dart' as _i297;
@@ -114,6 +115,9 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i61.LogsBloc>(() => _i61.LogsBloc(gh<_i445.ISessionFacade>()));
+    gh.factory<_i760.SessionLogDetailBloc>(
+      () => _i760.SessionLogDetailBloc(gh<_i445.ISessionFacade>()),
+    );
     return this;
   }
 }

@@ -1,5 +1,7 @@
 import 'package:ensayo/domain/session/piece_log.dart';
+import 'package:ensayo/domain/session/piece_mood.dart';
 import 'package:ensayo/domain/session/practice_session.dart';
+import 'package:ensayo/domain/session/session_details.dart';
 import 'package:ensayo/domain/session/session_summary.dart';
 
 abstract class ISessionDataSource {
@@ -17,4 +19,14 @@ abstract class ISessionDataSource {
 
   /// Finished sessions, newest first.
   Future<List<SessionSummary>> getFinishedSessions();
+
+  /// Null when the session is missing, discarded or still in progress.
+  Future<SessionDetails?> getFinishedSessionDetails(int sessionId);
+
+  /// Changes only the mood of a finished session's log; null clears it.
+  /// Throws [StateError] when the log is missing or its session is unfinished.
+  Future<PieceLog> updatePieceMood({
+    required int logId,
+    required PieceMood? mood,
+  });
 }

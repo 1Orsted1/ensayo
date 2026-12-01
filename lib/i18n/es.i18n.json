@@ -162,7 +162,18 @@
     },
     "minutes": "min",
     "loadFailure": "No se pudieron cargar tus registros.",
-    "retry": "Intentar de nuevo"
+    "retry": "Intentar de nuevo",
+    "detailTitle": "Sesión",
+    "detailEmpty": "No se registraron piezas en esta sesión.",
+    "detailUnavailable": "Esta sesión no está disponible.",
+    "detailLoadFailure": "No se pudo cargar esta sesión.",
+    "noMood": "Sin estado de ánimo",
+    "editMood": "Editar estado de ánimo",
+    "removeMood": "Quitar estado de ánimo",
+    "saveMood": "Guardar",
+    "cancelMoodEdit": "Cancelar",
+    "moodSaveFailure": "No se pudo guardar el estado de ánimo. Tu elección se mantiene para que lo intentes de nuevo.",
+    "backToLogs": "Volver a Registros"
   },
   "metronome": {
     "title": "Metrónomo rápido",
