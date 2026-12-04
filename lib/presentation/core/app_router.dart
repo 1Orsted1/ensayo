@@ -1,20 +1,65 @@
+import 'package:ensayo/application/logs/session_log_detail_bloc.dart';
 import 'package:ensayo/injection.dart';
-import 'package:ensayo/presentation/dashboard/scaffold_with_nav_bar.dart';
 import 'package:ensayo/presentation/dashboard/home_screen.dart';
-import 'package:ensayo/presentation/dashboard/plan_screen.dart';
 import 'package:ensayo/presentation/dashboard/progress_screen.dart';
-import 'package:ensayo/presentation/dashboard/session_screen.dart';
+import 'package:ensayo/presentation/dashboard/scaffold_with_nav_bar.dart';
 import 'package:ensayo/presentation/demo_screen.dart';
+import 'package:ensayo/presentation/logs/session_log_detail_screen.dart';
+import 'package:ensayo/presentation/plan/piece_form.dart';
+import 'package:ensayo/presentation/plan/plan_screen.dart';
+import 'package:ensayo/presentation/session/active_session_screen.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavKey = GlobalKey<NavigatorState>();
 final _planNavKey = GlobalKey<NavigatorState>();
 final _sessionNavKey = GlobalKey<NavigatorState>();
 final _progressNavKey = GlobalKey<NavigatorState>();
 
+/// Public so the navigation test can mount the real routes.
+final planSubRoutes = <RouteBase>[
+  GoRoute(
+    path: 'new',
+    builder: (BuildContext context, GoRouterState state) => const PieceForm(),
+  ),
+  GoRoute(
+    path: ':pieceId',
+    redirect: (BuildContext context, GoRouterState state) =>
+        int.tryParse(state.pathParameters['pieceId']!) == null ? '/plan' : null,
+    builder: (BuildContext context, GoRouterState state) =>
+        PieceForm(pieceId: int.parse(state.pathParameters['pieceId']!)),
+  ),
+];
+
+/// Digits only: `int.tryParse` would also accept "+5", " 5" or "0x5".
+int? _positiveId(String? raw) {
+  if (raw == null || !RegExp(r'^[1-9][0-9]*$').hasMatch(raw)) return null;
+  return int.tryParse(raw);
+}
+
+/// Public so the navigation test can mount the real routes.
+final logsSubRoutes = <RouteBase>[
+  GoRoute(
+    path: ':sessionId',
+    redirect: (BuildContext context, GoRouterState state) =>
+        _positiveId(state.pathParameters['sessionId']) == null ? '/logs' : null,
+    builder: (BuildContext context, GoRouterState state) {
+      final id = _positiveId(state.pathParameters['sessionId'])!;
+      return BlocProvider(
+        create: (_) =>
+            getIt<SessionLogDetailBloc>()
+              ..add(SessionLogDetailEvent.started(id)),
+        child: const SessionLogDetailScreen(),
+      );
+    },
+  ),
+];
+
 final appRouter = GoRouter(
+  navigatorKey: _rootNavigatorKey,
   initialLocation: '/home',
   routes: [
     StatefulShellRoute.indexedStack(
@@ -27,13 +72,11 @@ final appRouter = GoRouter(
           routes: [
             GoRoute(
               path: '/home',
-              builder: (BuildContext context, GoRouterState state) =>
-                  HomeScreen(),
+              builder: (context, state) => const HomeScreen(),
               routes: [
                 GoRoute(
                   path: 'demo',
-                  builder: (BuildContext context, GoRouterState state) =>
-                      DemoScreen(),
+                  builder: (context, state) => const DemoScreen(),
                 ),
               ],
             ),
@@ -44,49 +87,42 @@ final appRouter = GoRouter(
           routes: [
             GoRoute(
               path: '/plan',
-              builder: (BuildContext context, GoRouterState state) =>
-                  PlanScreen(),
-              routes: [
-                GoRoute(
-                  path: 'demo',
-                  builder: (BuildContext context, GoRouterState state) =>
-                      DemoScreen(),
-                ),
-              ],
+              builder: (context, state) => const PlanScreen(),
+              routes: planSubRoutes,
             ),
           ],
         ),
+        // Idle shows the start entry; it never starts a session by itself.
         StatefulShellBranch(
           navigatorKey: _sessionNavKey,
           routes: [
             GoRoute(
               path: '/session',
-              builder: (BuildContext context, GoRouterState state) =>
-                  SessionScreen(),
-              routes: [
-                GoRoute(
-                  path: 'demo',
-                  builder: (BuildContext context, GoRouterState state) =>
-                      DemoScreen(),
-                ),
-              ],
+              builder: (context, state) => const ActiveSessionScreen(),
             ),
           ],
         ),
+        // Logs live inside Progress. `/logs` stays as an alias so old links
+        // and the detail screen's "back to logs" keep working.
         StatefulShellBranch(
           navigatorKey: _progressNavKey,
           routes: [
             GoRoute(
               path: '/progress',
-              builder: (BuildContext context, GoRouterState state) =>
-                  ProgressScreen(),
+              builder: (context, state) => const ProgressScreen(),
               routes: [
                 GoRoute(
                   path: 'demo',
-                  builder: (BuildContext context, GoRouterState state) =>
-                      DemoScreen(),
+                  builder: (context, state) => const DemoScreen(),
                 ),
               ],
+            ),
+            GoRoute(
+              path: '/logs',
+              redirect: (context, state) =>
+                  state.uri.path == '/logs' ? '/progress' : null,
+              builder: (context, state) => const ProgressScreen(),
+              routes: logsSubRoutes,
             ),
           ],
         ),

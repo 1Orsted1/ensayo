@@ -13,6 +13,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  clock: ^1.1.2
   bloc: ^9.2.0
   flutter_bloc: ^9.1.1
   freezed: ^3.2.4
@@ -33,6 +34,7 @@ dependencies:
   slang: ^4.18.0
   slang_flutter: ^4.18.0
   slang_build_runner: ^4.18.0
+  reactive_forms: ^18.2.2
 
 dev_dependencies:
   flutter_test:
@@ -42,6 +44,28 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   injectable_generator: ^2.11.1
   drift_dev: ^2.32.1
+  mockito: ^5.6.4
 
 flutter:
   uses-material-design: true
+
+  # Bundled so the V2 typography renders offline. OFL notices sit beside each family.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/inter/Inter-ExtraBold.ttf
+          weight: 800
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/manrope/Manrope-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/manrope/Manrope-ExtraBold.ttf
+          weight: 800

@@ -8,14 +8,15 @@
   "nav": {
     "home": "Home",
     "plan": "Plan",
-    "session": "Session",
-    "progress": "Progress"
+    "progress": "Progress",
+    "session": "Session"
   },
   "home": {
-    "title": "Home page",
+    "title": "Ensayo",
     "quickStart": {
       "title": "Ready to play",
-      "subtitle": "Your focus today: technical proficiency"
+      "subtitle": "Your focus today: technical proficiency",
+      "eyebrow": "YOUR DAILY MOMENT"
     },
     "recentPieces": {
       "title": "Recent pieces",
@@ -23,28 +24,174 @@
     }
   },
   "plan": {
-    "title": "Plan page"
+    "title": "Practice Plan",
+    "hero": "Curate Your Setlist",
+    "helper": "The pieces you're working on, all in one place.",
+    "bpmUnit": "BPM",
+    "filter": {
+      "all": "All"
+    },
+    "status": {
+      "learning": "Learning",
+      "polishing": "Polishing",
+      "performanceReady": "Performance Ready",
+      "archived": "Archived"
+    },
+    "tag": {
+      "technique": "Technique",
+      "repertoire": "Repertoire",
+      "sightReading": "Sight-reading",
+      "theory": "Theory",
+      "improvisation": "Improvisation"
+    },
+    "form": {
+      "addTitle": "Add Piece to Plan",
+      "editTitle": "Edit Piece",
+      "titleLabel": "TITLE",
+      "composerLabel": "COMPOSER (OPTIONAL)",
+      "statusLabel": "CURRENT STATUS",
+      "tempoLabel": "TARGET TEMPO",
+      "tagsLabel": "FOCUS TAGS",
+      "save": "Save Piece",
+      "discard": "Discard Changes",
+      "delete": "Delete piece",
+      "helper": "Define the technical and artistic goals for your next musical project.",
+      "titleHint": "e.g. Nocturne in E-flat Major",
+      "composerHint": "e.g. Frédéric Chopin"
+    },
+    "validation": {
+      "titleRequired": "Add a title",
+      "titleTooLong": "Keep the title to $max characters or fewer",
+      "composerTooLong": "Keep the composer to $max characters or fewer",
+      "bpmOutOfRange": "Use a tempo from $min to $max BPM"
+    },
+    "deleteDialog": {
+      "title": "Delete this piece?",
+      "body": "It will be removed from your plan for good. To keep it, set its status to Archived instead.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    },
+    "empty": {
+      "title": "Your plan is empty",
+      "body": "Add the first piece you're working on.",
+      "action": "Add a piece",
+      "noMatches": "No pieces match this filter."
+    },
+    "failure": {
+      "load": "Couldn't load your plan.",
+      "save": "Couldn't save the piece. Your changes are still here.",
+      "delete": "Couldn't delete the piece.",
+      "retry": "Try again"
+    },
+    "addPiece": "Add piece"
   },
   "session": {
-    "title": "Session page"
+    "live": "LIVE",
+    "inProgress": "Session in progress",
+    "piecesCompleted": {
+      "one": "$count piece completed",
+      "other": "$count pieces completed"
+    },
+    "piecePosition": "PIECE $current OF $total",
+    "moodLabel": "HOW DID IT FEEL?",
+    "noteLabel": "OBSERVATION & NOTES",
+    "noteHint": "What did you notice?",
+    "durationLabel": "DURATION",
+    "tempoLabel": "TEMPO",
+    "minutesUnit": "min",
+    "mood": {
+      "tough": "Tough",
+      "okay": "Okay",
+      "calm": "Calm",
+      "inspired": "Inspired",
+      "proud": "Proud"
+    },
+    "validation": {
+      "durationOutOfRange": "Use a duration from $min to $max minutes",
+      "noteTooLong": "Keep the note to $max characters or fewer",
+      "tempoOutOfRange": "Use a tempo from $min to $max BPM"
+    },
+    "logAndContinue": "Log Piece & Continue",
+    "skip": "Skip",
+    "queueDone": "All pieces are done. Finish whenever you're ready.",
+    "freePractice": "No pieces to log. Enjoy some free practice, or add pieces to your plan next time.",
+    "finishSession": "Finish Session",
+    "close": "Close session",
+    "leave": {
+      "title": "Leave this session?",
+      "body": "You can finish it, discard it, or keep practicing.",
+      "discard": "Discard session",
+      "keepPracticing": "Keep Practicing"
+    },
+    "discardDialog": {
+      "title": "Discard this session?",
+      "body": "The session and its piece logs will be deleted.",
+      "confirm": "Discard",
+      "cancel": "Cancel"
+    },
+    "failure": {
+      "restore": "Couldn't restore your session. You can start again.",
+      "start": "Couldn't start a session.",
+      "log": "Couldn't save this piece. Your changes are still here.",
+      "finish": "Couldn't finish the session. You can try again.",
+      "discard": "Couldn't discard the session. You can try again."
+    },
+    "activeLogger": "Active logger"
   },
   "progress": {
-    "title": "Progress page"
+    "title": "Progress"
   },
   "practiceStreak": {
     "title": "Practice streak",
-    "subtitle": "This is your opportunity to improve",
-    "days": "$count days"
+    "days": {
+      "one": "$count day",
+      "other": "$count days"
+    },
+    "loadFailure": "Couldn't load",
+    "unit": {
+      "one": "day",
+      "other": "days"
+    }
   },
   "dailyGoal": {
     "title": "Daily goal",
-    "remaining": "/$goal min"
+    "remaining": "/ $goal min",
+    "editorTitle": "Edit daily goal",
+    "minutesUnit": "min",
+    "save": "Save",
+    "saveFailure": "Couldn't save your goal.",
+    "progress": "Daily goal · $percent%",
+    "loadFailure": "Couldn't load"
+  },
+  "logs": {
+    "title": "Logs",
+    "empty": "Finished sessions will appear here.",
+    "pieceCount": {
+      "one": "$count piece",
+      "other": "$count pieces"
+    },
+    "minutes": "min",
+    "loadFailure": "Couldn't load your logs.",
+    "retry": "Try again",
+    "detailTitle": "Session",
+    "detailEmpty": "No pieces were logged in this session.",
+    "detailUnavailable": "This session isn't available.",
+    "detailLoadFailure": "Couldn't load this session.",
+    "noMood": "No mood",
+    "editMood": "Edit mood",
+    "removeMood": "Remove mood",
+    "saveMood": "Save",
+    "cancelMoodEdit": "Cancel",
+    "moodSaveFailure": "Couldn't save the mood. Your choice is kept, so you can try again.",
+    "backToLogs": "Back to Logs"
   },
   "metronome": {
     "title": "Quick metronome",
-    "bpm": "$count bpm"
+    "bpm": "$count bpm",
+    "unit": "BPM"
   },
   "quickStartCard": {
-    "startSession": "Start Session"
+    "startSession": "Start Session",
+    "resumeSession": "Resume Session"
   }
 }

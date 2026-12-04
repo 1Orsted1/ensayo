@@ -1,7 +1,9 @@
-import 'package:ensayo/application/metrics/metrics_cubit.dart';
+import 'package:ensayo/application/session/session_bloc.dart';
 import 'package:ensayo/application/theme/theme_cubit.dart';
+import 'package:ensayo/domain/session/session_status.dart';
 import 'package:ensayo/domain/theme/selected_theme.dart';
 import 'package:ensayo/i18n/strings.g.dart';
+import 'package:ensayo/presentation/core/widgets/brand_title.dart';
 import 'package:ensayo/presentation/dashboard/widgets/daily_goal_card.dart';
 import 'package:ensayo/presentation/dashboard/widgets/metronome_card.dart';
 import 'package:ensayo/presentation/dashboard/widgets/practice_streak_card.dart';
@@ -11,47 +13,37 @@ import 'package:ensayo/presentation/theme/extensions/app_theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
-    final bloc = context.watch<ThemeCubit>();
-    final streak = context.read<MetricsCubit>();
+    final themeCubit = context.watch<ThemeCubit>();
+    final sessionState = context.watch<SessionBloc>().state;
     final textStyle = context.textStyle;
     final t = context.t;
 
-    //this will be replaced later on
-    final List<(String, String)> dummy = [
-      // ("Cello Suite No. 1", "J.S. Bach"),
-      // ("Moonlight Sonata", "L. v. Beethoven"),
-      // ("Zigeunerweisen", "Pablo de Sarasate"),
-    ];
+    // This will be replaced later on.
+    final List<(String, String)> dummy = [];
     final List<String> dummyCat = ["Learning", "Polishing", "Not mastered"];
 
+    // Start/resume navigation and failures are handled by the tab shell.
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.home.title, style: textStyle.labelLarge),
+        title: const BrandTitle(),
         actions: [
-          Gap(32),
           IconButton(
             onPressed: () {
-              bloc.setTheme(
-                bloc.isDarkTheme ? SelectedTheme.light : SelectedTheme.dark,
+              themeCubit.setTheme(
+                themeCubit.isDarkTheme
+                    ? SelectedTheme.light
+                    : SelectedTheme.dark,
               );
             },
             icon: Icon(
-              bloc.isDarkTheme ? Icons.sunny : Icons.nightlight_outlined,
+              themeCubit.isDarkTheme ? Icons.sunny : Icons.nightlight_outlined,
             ),
           ),
         ],
@@ -60,20 +52,38 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: ListView(
           children: [
+            const Gap(8),
             QuickStartCard(
+              eyebrow: t.home.quickStart.eyebrow,
               title: t.home.quickStart.title,
               subtitle: t.home.quickStart.subtitle,
-              onStart: () async {
-                streak.increase();
+              buttonLabel: sessionState.status == SessionStatus.active
+                  ? t.quickStartCard.resumeSession
+                  : t.quickStartCard.startSession,
+              onStart: () {
+                if (sessionState.status == SessionStatus.active) {
+                  context.go('/session');
+                } else {
+                  context.read<SessionBloc>().add(
+                    const SessionEvent.startRequested(),
+                  );
+                }
               },
             ),
-            Gap(8),
-            PracticeStreak(subtitle: t.practiceStreak.subtitle, onStart: () {}),
-            Gap(8),
-            DailyGoalCard(onStart: () {}),
-            Gap(8),
-            MetronomeCard(),
-            Gap(16),
+            const Gap(16),
+            const IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: PracticeStreak()),
+                  Gap(12),
+                  Expanded(child: DailyGoalCard()),
+                ],
+              ),
+            ),
+            const Gap(16),
+            const MetronomeCard(),
+            const Gap(24),
             if (dummy.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -82,10 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       t.home.recentPieces.title,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 16,
-                      ),
+                      style: textStyle.titleLarge,
                     ),
                     Text(t.home.recentPieces.viewAll),
                   ],
@@ -103,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     .toList(),
               ),
             ],
-            Gap(32),
+            const Gap(32),
           ],
         ),
       ),
