@@ -71,10 +71,9 @@ class _Translations$nav$es implements Translations$nav$en {
 
 	// Translations
 	@override String get home => 'Inicio';
-	@override String get dashboard => 'Panel';
 	@override String get plan => 'Plan';
-	@override String get logs => 'Registros';
 	@override String get progress => 'Progreso';
+	@override String get session => 'Sesión';
 }
 
 // Path: home
@@ -84,7 +83,7 @@ class _Translations$home$es implements Translations$home$en {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Página de inicio';
+	@override String get title => 'Ensayo';
 	@override late final _Translations$home$quickStart$es quickStart = _Translations$home$quickStart$es._(_root);
 	@override late final _Translations$home$recentPieces$es recentPieces = _Translations$home$recentPieces$es._(_root);
 }
@@ -108,6 +107,7 @@ class _Translations$plan$es implements Translations$plan$en {
 	@override late final _Translations$plan$deleteDialog$es deleteDialog = _Translations$plan$deleteDialog$es._(_root);
 	@override late final _Translations$plan$empty$es empty = _Translations$plan$empty$es._(_root);
 	@override late final _Translations$plan$failure$es failure = _Translations$plan$failure$es._(_root);
+	@override String get addPiece => 'Agregar pieza';
 }
 
 // Path: session
@@ -141,6 +141,7 @@ class _Translations$session$es implements Translations$session$en {
 	@override late final _Translations$session$leave$es leave = _Translations$session$leave$es._(_root);
 	@override late final _Translations$session$discardDialog$es discardDialog = _Translations$session$discardDialog$es._(_root);
 	@override late final _Translations$session$failure$es failure = _Translations$session$failure$es._(_root);
+	@override String get activeLogger => 'Registro activo';
 }
 
 // Path: progress
@@ -150,7 +151,7 @@ class _Translations$progress$es implements Translations$progress$en {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Página de progreso';
+	@override String get title => 'Progreso';
 }
 
 // Path: practiceStreak
@@ -161,12 +162,15 @@ class _Translations$practiceStreak$es implements Translations$practiceStreak$en 
 
 	// Translations
 	@override String get title => 'Racha de práctica';
-	@override String get subtitle => 'Esta es tu oportunidad de mejorar';
 	@override String days({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
 		one: '${count} día',
 		other: '${count} días',
 	);
 	@override String get loadFailure => 'No se pudo cargar';
+	@override String unit({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'día',
+		other: 'días',
+	);
 }
 
 // Path: dailyGoal
@@ -182,6 +186,8 @@ class _Translations$dailyGoal$es implements Translations$dailyGoal$en {
 	@override String get minutesUnit => 'min';
 	@override String get save => 'Guardar';
 	@override String get saveFailure => 'No se pudo guardar tu meta.';
+	@override String progress({required Object percent}) => 'Meta diaria · ${percent} %';
+	@override String get loadFailure => 'No se pudo cargar';
 }
 
 // Path: logs
@@ -222,6 +228,7 @@ class _Translations$metronome$es implements Translations$metronome$en {
 	// Translations
 	@override String get title => 'Metrónomo rápido';
 	@override String bpm({required Object count}) => '${count} bpm';
+	@override String get unit => 'BPM';
 }
 
 // Path: quickStartCard
@@ -244,6 +251,7 @@ class _Translations$home$quickStart$es implements Translations$home$quickStart$e
 	// Translations
 	@override String get title => 'Listo para tocar';
 	@override String get subtitle => 'Tu enfoque de hoy: destreza técnica';
+	@override String get eyebrow => 'TU MOMENTO DEL DÍA';
 }
 
 // Path: home.recentPieces
@@ -311,6 +319,9 @@ class _Translations$plan$form$es implements Translations$plan$form$en {
 	@override String get save => 'Guardar pieza';
 	@override String get discard => 'Descartar cambios';
 	@override String get delete => 'Eliminar pieza';
+	@override String get helper => 'Define los objetivos técnicos y artísticos de tu próximo proyecto musical.';
+	@override String get titleHint => 'p. ej. Nocturno en mi bemol mayor';
+	@override String get composerHint => 'p. ej. Frédéric Chopin';
 }
 
 // Path: plan.validation
@@ -444,13 +455,13 @@ extension on TranslationsEs {
 			'login.success' => 'Login exitoso',
 			'login.fail' => 'Login fallido',
 			'nav.home' => 'Inicio',
-			'nav.dashboard' => 'Panel',
 			'nav.plan' => 'Plan',
-			'nav.logs' => 'Registros',
 			'nav.progress' => 'Progreso',
-			'home.title' => 'Página de inicio',
+			'nav.session' => 'Sesión',
+			'home.title' => 'Ensayo',
 			'home.quickStart.title' => 'Listo para tocar',
 			'home.quickStart.subtitle' => 'Tu enfoque de hoy: destreza técnica',
+			'home.quickStart.eyebrow' => 'TU MOMENTO DEL DÍA',
 			'home.recentPieces.title' => 'Piezas recientes',
 			'home.recentPieces.viewAll' => 'Ver todo',
 			'plan.title' => 'Plan de práctica',
@@ -477,6 +488,9 @@ extension on TranslationsEs {
 			'plan.form.save' => 'Guardar pieza',
 			'plan.form.discard' => 'Descartar cambios',
 			'plan.form.delete' => 'Eliminar pieza',
+			'plan.form.helper' => 'Define los objetivos técnicos y artísticos de tu próximo proyecto musical.',
+			'plan.form.titleHint' => 'p. ej. Nocturno en mi bemol mayor',
+			'plan.form.composerHint' => 'p. ej. Frédéric Chopin',
 			'plan.validation.titleRequired' => 'Añade un título',
 			'plan.validation.titleTooLong' => ({required Object max}) => 'El título puede tener hasta ${max} caracteres',
 			'plan.validation.composerTooLong' => ({required Object max}) => 'El compositor puede tener hasta ${max} caracteres',
@@ -493,6 +507,7 @@ extension on TranslationsEs {
 			'plan.failure.save' => 'No se pudo guardar la pieza. Tus cambios siguen aquí.',
 			'plan.failure.delete' => 'No se pudo eliminar la pieza.',
 			'plan.failure.retry' => 'Intentar de nuevo',
+			'plan.addPiece' => 'Agregar pieza',
 			'session.live' => 'EN VIVO',
 			'session.inProgress' => 'Sesión en curso',
 			'session.piecesCompleted' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${count} pieza completada', other: '${count} piezas completadas', ), 
@@ -530,17 +545,20 @@ extension on TranslationsEs {
 			'session.failure.log' => 'No se pudo guardar esta pieza. Tus cambios siguen aquí.',
 			'session.failure.finish' => 'No se pudo terminar la sesión. Puedes intentarlo de nuevo.',
 			'session.failure.discard' => 'No se pudo descartar la sesión. Puedes intentarlo de nuevo.',
-			'progress.title' => 'Página de progreso',
+			'session.activeLogger' => 'Registro activo',
+			'progress.title' => 'Progreso',
 			'practiceStreak.title' => 'Racha de práctica',
-			'practiceStreak.subtitle' => 'Esta es tu oportunidad de mejorar',
 			'practiceStreak.days' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${count} día', other: '${count} días', ), 
 			'practiceStreak.loadFailure' => 'No se pudo cargar',
+			'practiceStreak.unit' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'día', other: 'días', ), 
 			'dailyGoal.title' => 'Meta diaria',
 			'dailyGoal.remaining' => ({required Object goal}) => '/ ${goal} min',
 			'dailyGoal.editorTitle' => 'Editar meta diaria',
 			'dailyGoal.minutesUnit' => 'min',
 			'dailyGoal.save' => 'Guardar',
 			'dailyGoal.saveFailure' => 'No se pudo guardar tu meta.',
+			'dailyGoal.progress' => ({required Object percent}) => 'Meta diaria · ${percent} %',
+			'dailyGoal.loadFailure' => 'No se pudo cargar',
 			'logs.title' => 'Registros',
 			'logs.empty' => 'Las sesiones terminadas aparecerán aquí.',
 			'logs.pieceCount' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${count} pieza', other: '${count} piezas', ), 
@@ -560,6 +578,7 @@ extension on TranslationsEs {
 			'logs.backToLogs' => 'Volver a Registros',
 			'metronome.title' => 'Metrónomo rápido',
 			'metronome.bpm' => ({required Object count}) => '${count} bpm',
+			'metronome.unit' => 'BPM',
 			'quickStartCard.startSession' => 'Iniciar sesión',
 			'quickStartCard.resumeSession' => 'Reanudar sesión',
 			_ => null,

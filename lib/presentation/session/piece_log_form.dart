@@ -25,7 +25,7 @@ class PieceLogForm extends StatefulWidget {
 }
 
 class _PieceLogFormState extends State<PieceLogForm> {
-  late FormGroup _form;
+  late final FormGroup _form;
 
   @override
   void initState() {
@@ -44,8 +44,7 @@ class _PieceLogFormState extends State<PieceLogForm> {
   void _reset(SessionState state) {
     final piece = state.currentPiece;
     if (piece == null) return;
-    _form.dispose();
-    setState(() => _form = buildPieceLogFormGroup(piece));
+    resetPieceLogFormGroup(_form, piece);
   }
 
   void _submit() {
@@ -128,7 +127,14 @@ class _PieceLogFormState extends State<PieceLogForm> {
               FilledButton(
                 key: const ValueKey('log-piece-button'),
                 onPressed: busy ? null : _submit,
-                child: Text(t.session.logAndContinue),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.task_alt_rounded),
+                    const SizedBox(width: 8),
+                    Flexible(child: Text(t.session.logAndContinue)),
+                  ],
+                ),
               ),
               TextButton(
                 key: const ValueKey('skip-piece-button'),

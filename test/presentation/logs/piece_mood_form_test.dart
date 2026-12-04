@@ -1,5 +1,8 @@
 import 'package:ensayo/domain/session/piece_mood.dart';
 import 'package:ensayo/presentation/logs/piece_mood_form.dart';
+import 'package:ensayo/presentation/session/widgets/mood_picker_field.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 
@@ -66,5 +69,49 @@ void main() {
     expect(find.text('Etude'), findsOneWidget);
     expect(find.text('9'), findsOneWidget);
     expect(find.text('2 pieces'), findsOneWidget);
+  });
+
+  // The editor shares the Active Session logger's restyled picker.
+  testWidgets('the editor shows the shared picker: the five moods as keyed '
+      'ChoiceChips in order, the saved one filled with the primary color', (
+    tester,
+  ) async {
+    final facade = MockISessionFacade();
+    stubSessionStorage(facade, [
+      finishedDetails(7, [
+        savedLog(1, title: 'Nocturne', mood: PieceMood.okay),
+      ]),
+    ]);
+    await pumpLogsApp(tester, facade, initialLocation: '/logs/7');
+    await tester.tap(pieceLogEdit(1));
+    await tester.pumpAndSettle();
+
+    final picker = find.descendant(
+      of: find.byType(PieceMoodForm),
+      matching: find.byType(MoodPickerField),
+    );
+    expect(picker, findsOneWidget);
+    final chips = find.descendant(
+      of: picker,
+      matching: find.byType(ChoiceChip),
+    );
+    expect(tester.widgetList<ChoiceChip>(chips).map((chip) => chip.key), [
+      for (final mood in PieceMood.values) ValueKey('mood-${mood.name}'),
+    ]);
+
+    final colors = Theme.of(tester.element(picker)).colorScheme;
+    final okay = tester.widget<ChoiceChip>(moodChip('okay'));
+    expect(okay.selected, isTrue);
+    expect(okay.selectedColor, colors.primary);
+    final label = tester.renderObject<RenderParagraph>(
+      find.descendant(
+        of: moodChip('okay'),
+        matching: find.text(en.session.mood.okay),
+      ),
+    );
+    expect(label.text.style?.color, colors.onPrimary);
+    for (final mood in PieceMood.values.where((m) => m != PieceMood.okay)) {
+      expect(chipSelected(tester, mood.name), isFalse, reason: mood.name);
+    }
   });
 }

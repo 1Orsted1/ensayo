@@ -22,7 +22,18 @@ class MoodPickerField extends StatelessWidget {
               ChoiceChip(
                 key: ValueKey('mood-${mood.name}'),
                 selected: control.value == mood,
-                avatar: Icon(sessionMoodIcon(mood)),
+                // The chosen mood is the logger's one strong accent.
+                showCheckmark: false,
+                selectedColor: Theme.of(context).colorScheme.primary,
+                labelStyle: control.value == mood
+                    ? TextStyle(color: Theme.of(context).colorScheme.onPrimary)
+                    : null,
+                avatar: Icon(
+                  sessionMoodIcon(mood),
+                  color: control.value == mood
+                      ? Theme.of(context).colorScheme.onPrimary
+                      : null,
+                ),
                 label: Text(sessionMoodLabel(context.t, mood)),
                 onSelected: (selected) =>
                     control.value = selected ? mood : null,

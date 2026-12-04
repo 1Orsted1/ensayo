@@ -2,6 +2,7 @@ import 'package:ensayo/application/plan/plan_bloc.dart';
 import 'package:ensayo/domain/plan/piece.dart';
 import 'package:ensayo/domain/plan/plan_load_status.dart';
 import 'package:ensayo/i18n/strings.g.dart';
+import 'package:ensayo/presentation/core/widgets/brand_title.dart';
 import 'package:ensayo/presentation/plan/widgets/load_failure_view.dart';
 import 'package:ensayo/presentation/plan/widgets/muted_message.dart';
 import 'package:ensayo/presentation/plan/widgets/piece_card.dart';
@@ -26,11 +27,12 @@ class PlanScreen extends StatelessWidget {
     final t = context.t;
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.plan.title)),
-      floatingActionButton: FloatingActionButton(
+      appBar: AppBar(title: const BrandTitle()),
+      floatingActionButton: FloatingActionButton.extended(
         tooltip: t.plan.form.addTitle,
         onPressed: () => _addPiece(context),
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.add),
+        label: Text(t.plan.addPiece),
       ),
       body: BlocBuilder<PlanBloc, PlanState>(
         builder: (context, state) {
@@ -52,9 +54,9 @@ class PlanScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
               const PlanHero(),
-              const Gap(16),
+              const Gap(20),
               PlanFilterChips(selected: state.filter),
-              const Gap(16),
+              const Gap(20),
               if (state.pieces.isEmpty)
                 PlanEmptyState(onAdd: () => _addPiece(context))
               else if (visible.isEmpty)

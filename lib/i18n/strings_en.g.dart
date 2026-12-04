@@ -86,17 +86,14 @@ class Translations$nav$en {
 	/// en: 'Home'
 	String get home => 'Home';
 
-	/// en: 'Dashboard'
-	String get dashboard => 'Dashboard';
-
 	/// en: 'Plan'
 	String get plan => 'Plan';
 
-	/// en: 'Logs'
-	String get logs => 'Logs';
-
 	/// en: 'Progress'
 	String get progress => 'Progress';
+
+	/// en: 'Session'
+	String get session => 'Session';
 }
 
 // Path: home
@@ -107,8 +104,8 @@ class Translations$home$en {
 
 	// Translations
 
-	/// en: 'Home page'
-	String get title => 'Home page';
+	/// en: 'Ensayo'
+	String get title => 'Ensayo';
 
 	late final Translations$home$quickStart$en quickStart = Translations$home$quickStart$en._(_root);
 	late final Translations$home$recentPieces$en recentPieces = Translations$home$recentPieces$en._(_root);
@@ -142,6 +139,9 @@ class Translations$plan$en {
 	late final Translations$plan$deleteDialog$en deleteDialog = Translations$plan$deleteDialog$en._(_root);
 	late final Translations$plan$empty$en empty = Translations$plan$empty$en._(_root);
 	late final Translations$plan$failure$en failure = Translations$plan$failure$en._(_root);
+
+	/// en: 'Add piece'
+	String get addPiece => 'Add piece';
 }
 
 // Path: session
@@ -209,6 +209,9 @@ class Translations$session$en {
 	late final Translations$session$leave$en leave = Translations$session$leave$en._(_root);
 	late final Translations$session$discardDialog$en discardDialog = Translations$session$discardDialog$en._(_root);
 	late final Translations$session$failure$en failure = Translations$session$failure$en._(_root);
+
+	/// en: 'Active logger'
+	String get activeLogger => 'Active logger';
 }
 
 // Path: progress
@@ -219,8 +222,8 @@ class Translations$progress$en {
 
 	// Translations
 
-	/// en: 'Progress page'
-	String get title => 'Progress page';
+	/// en: 'Progress'
+	String get title => 'Progress';
 }
 
 // Path: practiceStreak
@@ -234,9 +237,6 @@ class Translations$practiceStreak$en {
 	/// en: 'Practice streak'
 	String get title => 'Practice streak';
 
-	/// en: 'This is your opportunity to improve'
-	String get subtitle => 'This is your opportunity to improve';
-
 	/// en: '(one) {$count day} (other) {$count days}'
 	String days({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${count} day',
@@ -245,6 +245,12 @@ class Translations$practiceStreak$en {
 
 	/// en: 'Couldn't load'
 	String get loadFailure => 'Couldn\'t load';
+
+	/// en: '(one) {day} (other) {days}'
+	String unit({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'day',
+		other: 'days',
+	);
 }
 
 // Path: dailyGoal
@@ -272,6 +278,12 @@ class Translations$dailyGoal$en {
 
 	/// en: 'Couldn't save your goal.'
 	String get saveFailure => 'Couldn\'t save your goal.';
+
+	/// en: 'Daily goal · $percent%'
+	String progress({required Object percent}) => 'Daily goal · ${percent}%';
+
+	/// en: 'Couldn't load'
+	String get loadFailure => 'Couldn\'t load';
 }
 
 // Path: logs
@@ -350,6 +362,9 @@ class Translations$metronome$en {
 
 	/// en: '$count bpm'
 	String bpm({required Object count}) => '${count} bpm';
+
+	/// en: 'BPM'
+	String get unit => 'BPM';
 }
 
 // Path: quickStartCard
@@ -380,6 +395,9 @@ class Translations$home$quickStart$en {
 
 	/// en: 'Your focus today: technical proficiency'
 	String get subtitle => 'Your focus today: technical proficiency';
+
+	/// en: 'YOUR DAILY MOMENT'
+	String get eyebrow => 'YOUR DAILY MOMENT';
 }
 
 // Path: home.recentPieces
@@ -491,6 +509,15 @@ class Translations$plan$form$en {
 
 	/// en: 'Delete piece'
 	String get delete => 'Delete piece';
+
+	/// en: 'Define the technical and artistic goals for your next musical project.'
+	String get helper => 'Define the technical and artistic goals for your next musical project.';
+
+	/// en: 'e.g. Nocturne in E-flat Major'
+	String get titleHint => 'e.g. Nocturne in E-flat Major';
+
+	/// en: 'e.g. Frédéric Chopin'
+	String get composerHint => 'e.g. Frédéric Chopin';
 }
 
 // Path: plan.validation
@@ -698,13 +725,13 @@ extension on Translations {
 			'login.success' => 'Logged in successfully',
 			'login.fail' => 'Logged in failed',
 			'nav.home' => 'Home',
-			'nav.dashboard' => 'Dashboard',
 			'nav.plan' => 'Plan',
-			'nav.logs' => 'Logs',
 			'nav.progress' => 'Progress',
-			'home.title' => 'Home page',
+			'nav.session' => 'Session',
+			'home.title' => 'Ensayo',
 			'home.quickStart.title' => 'Ready to play',
 			'home.quickStart.subtitle' => 'Your focus today: technical proficiency',
+			'home.quickStart.eyebrow' => 'YOUR DAILY MOMENT',
 			'home.recentPieces.title' => 'Recent pieces',
 			'home.recentPieces.viewAll' => 'View all',
 			'plan.title' => 'Practice Plan',
@@ -731,6 +758,9 @@ extension on Translations {
 			'plan.form.save' => 'Save Piece',
 			'plan.form.discard' => 'Discard Changes',
 			'plan.form.delete' => 'Delete piece',
+			'plan.form.helper' => 'Define the technical and artistic goals for your next musical project.',
+			'plan.form.titleHint' => 'e.g. Nocturne in E-flat Major',
+			'plan.form.composerHint' => 'e.g. Frédéric Chopin',
 			'plan.validation.titleRequired' => 'Add a title',
 			'plan.validation.titleTooLong' => ({required Object max}) => 'Keep the title to ${max} characters or fewer',
 			'plan.validation.composerTooLong' => ({required Object max}) => 'Keep the composer to ${max} characters or fewer',
@@ -747,6 +777,7 @@ extension on Translations {
 			'plan.failure.save' => 'Couldn\'t save the piece. Your changes are still here.',
 			'plan.failure.delete' => 'Couldn\'t delete the piece.',
 			'plan.failure.retry' => 'Try again',
+			'plan.addPiece' => 'Add piece',
 			'session.live' => 'LIVE',
 			'session.inProgress' => 'Session in progress',
 			'session.piecesCompleted' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${count} piece completed', other: '${count} pieces completed', ), 
@@ -784,17 +815,20 @@ extension on Translations {
 			'session.failure.log' => 'Couldn\'t save this piece. Your changes are still here.',
 			'session.failure.finish' => 'Couldn\'t finish the session. You can try again.',
 			'session.failure.discard' => 'Couldn\'t discard the session. You can try again.',
-			'progress.title' => 'Progress page',
+			'session.activeLogger' => 'Active logger',
+			'progress.title' => 'Progress',
 			'practiceStreak.title' => 'Practice streak',
-			'practiceStreak.subtitle' => 'This is your opportunity to improve',
 			'practiceStreak.days' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${count} day', other: '${count} days', ), 
 			'practiceStreak.loadFailure' => 'Couldn\'t load',
+			'practiceStreak.unit' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'day', other: 'days', ), 
 			'dailyGoal.title' => 'Daily goal',
 			'dailyGoal.remaining' => ({required Object goal}) => '/ ${goal} min',
 			'dailyGoal.editorTitle' => 'Edit daily goal',
 			'dailyGoal.minutesUnit' => 'min',
 			'dailyGoal.save' => 'Save',
 			'dailyGoal.saveFailure' => 'Couldn\'t save your goal.',
+			'dailyGoal.progress' => ({required Object percent}) => 'Daily goal · ${percent}%',
+			'dailyGoal.loadFailure' => 'Couldn\'t load',
 			'logs.title' => 'Logs',
 			'logs.empty' => 'Finished sessions will appear here.',
 			'logs.pieceCount' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${count} piece', other: '${count} pieces', ), 
@@ -814,6 +848,7 @@ extension on Translations {
 			'logs.backToLogs' => 'Back to Logs',
 			'metronome.title' => 'Quick metronome',
 			'metronome.bpm' => ({required Object count}) => '${count} bpm',
+			'metronome.unit' => 'BPM',
 			'quickStartCard.startSession' => 'Start Session',
 			'quickStartCard.resumeSession' => 'Resume Session',
 			_ => null,

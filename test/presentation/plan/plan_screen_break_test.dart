@@ -2,7 +2,12 @@ import 'package:ensayo/domain/plan/focus_tag.dart';
 import 'package:ensayo/domain/plan/piece.dart';
 import 'package:ensayo/domain/plan/piece_status.dart';
 import 'package:ensayo/i18n/strings.g.dart';
+import 'package:ensayo/presentation/plan/widgets/archived_piece_row.dart';
+import 'package:ensayo/presentation/theme/ensayo_theme_dark.dart';
+import 'package:ensayo/presentation/theme/ensayo_theme_light.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 
@@ -111,7 +116,11 @@ void main() {
         )
         .map((t) => t.data)
         .toList();
-    expect(texts, ['Bach', en.plan.status.learning.toUpperCase()]);
+    // V2 puts the status pill above the title; only the content matters.
+    expect(
+      texts,
+      unorderedEquals(['Bach', en.plan.status.learning.toUpperCase()]),
+    );
   });
 
   testWidgets('the longest allowed title and composer with unicode render on '
@@ -152,5 +161,235 @@ void main() {
     expect(find.text(es.plan.tag.sightReading), findsOneWidget);
     expect(find.text(en.plan.tag.sightReading), findsNothing);
     expect(find.text(es.plan.status.performanceReady), findsOneWidget); // chip
+  });
+
+  // Spec: Unsupported V2 elements remain absent.
+  testWidgets('fully filled pieces in every status show no difficulty, '
+      'mastery, percentage, last-practiced or overflow-menu content', (
+    tester,
+  ) async {
+    final pieces = [
+      for (final status in PieceStatus.values)
+        Piece(
+          id: status.index + 1,
+          title: 'Piece ${status.name}',
+          composer: 'Composer',
+          status: status,
+          targetBpm: 96,
+          tags: {...FocusTag.values},
+        ),
+    ];
+    when(facade.getPieces()).thenAnswer((_) async => pieces);
+    await pumpPlanApp(tester, facade);
+
+    final unsupported = RegExp(
+      r'%|difficult|mastery|last practiced|\bago\b|dificultad|dominio|'
+      r'última vez|\bhace\b',
+      caseSensitive: false,
+    );
+    void expectNothingUnsupported(String when) {
+      final texts = tester
+          .widgetList<RichText>(find.byType(RichText))
+          .map((r) => r.text.toPlainText());
+      for (final text in texts) {
+        expect(unsupported.hasMatch(text), isFalse, reason: '$when: "$text"');
+      }
+      expect(find.byType(PopupMenuButton), findsNothing, reason: when);
+      expect(find.byIcon(Icons.more_vert), findsNothing, reason: when);
+      expect(find.byIcon(Icons.more_horiz), findsNothing, reason: when);
+      expect(find.byType(LinearProgressIndicator), findsNothing, reason: when);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(Slider), findsNothing, reason: when);
+    }
+
+    expectNothingUnsupported('All');
+    await tester.tap(chip(en.plan.status.archived));
+    await tester.pumpAndSettle();
+    expect(find.byType(ArchivedPieceRow), findsOneWidget);
+    expectNothingUnsupported('Archived');
+  });
+
+  testWidgets('rapid filter taps settle on the last chip tapped', (
+    tester,
+  ) async {
+    when(facade.getPieces()).thenAnswer((_) async => [learning, archived]);
+    await pumpPlanApp(tester, facade);
+
+    for (final label in [
+      en.plan.status.archived,
+      en.plan.status.polishing,
+      en.plan.filter.all,
+      en.plan.status.archived,
+    ]) {
+      await tester.tap(chip(label));
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+
+    final selected = tester
+        .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+        .where((c) => c.selected);
+    expect(selected, hasLength(1));
+    expect(
+      tester.widget<ChoiceChip>(chip(en.plan.status.archived)).selected,
+      isTrue,
+    );
+    expect(find.text('Old etude'), findsOneWidget);
+    expect(find.text('Nocturne'), findsNothing);
+  });
+
+  // Spec: Responsive and localized presentation.
+  group('Spanish long content stays readable and reachable', () {
+    // Measure with the bundled V2 fonts; the default test font's square
+    // glyphs are far wider than real text.
+    setUpAll(() async {
+      Future<void> load(String family, List<String> files) async {
+        final loader = FontLoader(family);
+        for (final f in files) {
+          loader.addFont(rootBundle.load('assets/fonts/$f'));
+        }
+        await loader.load();
+      }
+
+      await load('Inter', [
+        for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'])
+          'inter/Inter-$w.ttf',
+      ]);
+      await load('Manrope', [
+        'manrope/Manrope-Bold.ttf',
+        'manrope/Manrope-ExtraBold.ttf',
+      ]);
+    });
+
+    final longPieces = [
+      Piece(
+        id: 1,
+        title:
+            'Preludio y fuga en do sostenido menor, BWV 849 — 荒城の月 '
+            '${'Ñ' * 24}',
+        composer: 'Johann Sebastian Bach (arr. Ferruccio Busoni) Ü',
+        targetBpm: 300,
+        tags: {...FocusTag.values},
+      ),
+      const Piece(
+        id: 2,
+        title: 'Estudio trascendental n.º 4 «Mazeppa»',
+        composer: 'Franz Liszt',
+        status: PieceStatus.polishing,
+        targetBpm: 40,
+        tags: {FocusTag.sightReading, FocusTag.improvisation},
+      ),
+      Piece(
+        id: 3,
+        title: 'Gymnopédie n.º 1 ${'É' * 30}',
+        status: PieceStatus.performanceReady,
+        tags: {...FocusTag.values},
+      ),
+      const Piece(
+        id: 4,
+        title: 'Sonata «Claro de luna», primer movimiento, adagio sostenuto',
+        composer: 'Ludwig van Beethoven y otros compositores invitados',
+        status: PieceStatus.archived,
+        targetBpm: 60,
+      ),
+    ];
+
+    for (final (themeName, theme) in [
+      ('light', EnsayoThemeLight().getTheme()),
+      ('dark', EnsayoThemeDark().getTheme()),
+    ]) {
+      for (final width in [390.0, 320.0]) {
+        for (final scale in [1.0, 1.3]) {
+          testWidgets('$themeName, ${width.toInt()} pt, text ×$scale', (
+            tester,
+          ) async {
+            final es = (await tester.runAsync(() => AppLocale.es.build()))!;
+            await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.es));
+            addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+            tester.platformDispatcher.textScaleFactorTestValue = scale;
+            addTearDown(
+              tester.platformDispatcher.clearTextScaleFactorTestValue,
+            );
+            when(facade.getPieces()).thenAnswer((_) async => longPieces);
+
+            await pumpPlanApp(
+              tester,
+              facade,
+              theme: theme,
+              logicalSize: Size(width, 700),
+            );
+
+            void expectReadable(String when) {
+              expect(tester.takeException(), isNull, reason: when);
+              for (final element in find.byType(RichText).evaluate()) {
+                final p = element.renderObject! as RenderParagraph;
+                final text = p.text.toPlainText();
+                expect(p.didExceedMaxLines, isFalse, reason: '$when: $text');
+                if (!p.attached || !p.hasSize) continue;
+                final rect = p.localToGlobal(Offset.zero) & p.size;
+                expect(rect.left, greaterThanOrEqualTo(-0.5), reason: text);
+                expect(
+                  rect.right,
+                  lessThanOrEqualTo(width + 0.5),
+                  reason: text,
+                );
+              }
+            }
+
+            expectReadable('All, top');
+            // Every filter chip is on screen and tappable.
+            for (final c in tester.widgetList<ChoiceChip>(
+              find.byType(ChoiceChip),
+            )) {
+              final rect = tester.getRect(find.byWidget(c));
+              expect(rect.right, lessThanOrEqualTo(width + 0.5));
+            }
+
+            // Scrolled to the end, the FAB does not cover the last card.
+            final list = tester
+                .state<ScrollableState>(
+                  find.descendant(
+                    of: find.byType(ListView),
+                    matching: find.byType(Scrollable),
+                  ),
+                )
+                .position;
+            // The extent is estimated until the lazy list lays out its end.
+            do {
+              list.jumpTo(list.maxScrollExtent);
+              await tester.pumpAndSettle();
+            } while (list.pixels < list.maxScrollExtent);
+            expectReadable('All, end');
+            final fab = tester.getRect(find.byType(FloatingActionButton));
+            expect(fab.right, lessThanOrEqualTo(width));
+            expect(fab.bottom, lessThanOrEqualTo(700));
+            final lastCard = tester.getRect(
+              find
+                  .ancestor(
+                    of: find.textContaining('Gymnopédie'),
+                    matching: find.byType(Card),
+                  )
+                  .first,
+            );
+            expect(lastCard.bottom, lessThanOrEqualTo(fab.top));
+            expect(
+              find.descendant(
+                of: find.byType(FloatingActionButton),
+                matching: find.text(es.plan.addPiece),
+              ),
+              findsOneWidget,
+            );
+
+            // The compact archived row wraps too.
+            list.jumpTo(0);
+            await tester.pumpAndSettle();
+            await tester.tap(chip(es.plan.status.archived));
+            await tester.pumpAndSettle();
+            expect(find.byType(ArchivedPieceRow), findsOneWidget);
+            expectReadable('Archived');
+          });
+        }
+      }
+    }
   });
 }

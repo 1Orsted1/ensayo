@@ -1,435 +1,422 @@
 import 'package:ensayo/domain/theme/selected_theme.dart';
 import 'package:ensayo/domain/theme/i_personalized_theme.dart';
+import 'package:ensayo/presentation/theme/ensayo_tokens.dart';
 import 'package:ensayo/presentation/theme/extensions/custom_card_style.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 
 // ---------------------------------------------------------------------------
-// ENSAYO — Light Theme
-// Design System: "The Botanical Architect"
-// Light mode inverts the hierarchy: deep greens become primary actions,
-// surfaces lift to pale mints and whites, maintaining the organic depth.
+// ENSAYO — Light Theme (V2, Material 3 Expressive)
+// Forest green actions on pale green tonal surfaces, with amber kept for
+// streaks and milestones. Mirror every structural change in the dark theme.
 // ---------------------------------------------------------------------------
 
 @Named(kLight)
 @Injectable(as: IPersonalizedTheme)
 class EnsayoThemeLight implements IPersonalizedTheme {
-  // -------------------------------------------------------------------------
-  // COLOR SCHEME
-  // Surface hierarchy (light):
-  //   Lowest (#FFFFFF) → Low (#EEF4F1) → Mid (#E8F0ED) → Highest (#DCE5E2)
-  // -------------------------------------------------------------------------
   final colorScheme = const ColorScheme.light(
-    // -- Primary --
-    // Deep forest green as the action color on light backgrounds
-    primary: Color(0xFF16423C),
-    onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFCEEAE4),
-    onPrimaryContainer: Color(0xFF0A2922),
+    primary: Color(0xFF174B40),
+    onPrimary: Color(0xFFF9FBF8),
+    primaryContainer: Color(0xFFA6D5C7),
+    onPrimaryContainer: Color(0xFF174B40),
 
-    // -- Secondary --
-    // Mid-range sage for secondary actions
-    secondary: Color(0xFF3D7A6A),
+    secondary: Color(0xFF607B72),
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFB8D8CE),
-    onSecondaryContainer: Color(0xFF0D2B22),
+    secondaryContainer: Color(0xFFE2ECE7),
+    onSecondaryContainer: Color(0xFF204D45),
 
-    // -- Tertiary --
-    tertiary: Color(0xFF4A6E64),
+    // Amber highlight: streaks, milestones, today's marker. Use sparingly.
+    tertiary: Color(0xFF7A5900),
     onTertiary: Color(0xFFFFFFFF),
-    tertiaryContainer: Color(0xFFD8EDE7),
-    onTertiaryContainer: Color(0xFF1A3028),
+    tertiaryContainer: Color(0xFFFFD966),
+    onTertiaryContainer: Color(0xFF3D2C00),
 
-    // -- Error --
-    error: Color(0xFFBA1A1A),
+    // Same in both modes: decorative amber shapes and badges.
+    tertiaryFixed: Color(0xFFFFDF8E),
+    tertiaryFixedDim: Color(0xFFF5C451),
+    onTertiaryFixed: Color(0xFF261A00),
+    onTertiaryFixedVariant: Color(0xFF5B4300),
+    error: Color(0xFFB3261E),
     onError: Color(0xFFFFFFFF),
-    errorContainer: Color(0xFFFFDAD6),
-    onErrorContainer: Color(0xFF410002),
+    errorContainer: Color(0xFFF9DEDC),
+    onErrorContainer: Color(0xFF852221),
 
-    // -- Surface Hierarchy --
-    // "Base" — scaffold background (pale mint-white)
-    surface: Color(0xFFF4F9F7),
-    onSurface: Color(0xFF0F1513),
-
-    // Container tiers — tonal shifts replace borders
+    surface: Color(0xFFF9FBF8),
+    onSurface: Color(0xFF204D45),
+    surfaceDim: Color(0xFFE2ECE7),
+    surfaceBright: Color(0xFFF9FBF8),
     surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFEEF4F1), // Large layout blocks
-    surfaceContainer: Color(0xFFE8F0ED), // Primary content cards
-    surfaceContainerHigh: Color(0xFFE2EAE7), // Elevated cards
-    surfaceContainerHighest: Color(0xFFDCE5E2), // Interactive elements
-    // Per spec: softer than pure black, still legible
-    onSurfaceVariant: Color(0xFF3D4844),
+    surfaceContainerLow: Color(0xFFF3F7F5),
+    surfaceContainer: Color(0xFFEDF3F0),
+    surfaceContainerHigh: Color(0xFFE2ECE7),
+    surfaceContainerHighest: Color(0xFFD3E1DA),
+    // Darker than the Pencil token (#607B72) so small muted text meets AA
+    // on every surface tier.
+    onSurfaceVariant: Color(0xFF506A62),
 
-    // -- Outline --
-    outline: Color(0xFF6A7370),
-    outlineVariant: Color(0xFFC0C8C5),
+    outline: Color(0xFF8AA39A),
+    outlineVariant: Color(0xFFD3E1DA),
 
-    // -- Inverse --
-    inverseSurface: Color(0xFF2B3230),
-    onInverseSurface: Color(0xFFEEF4F1),
-    inversePrimary: Color(0xFFA3CFC7),
+    inverseSurface: Color(0xFF174B40),
+    onInverseSurface: Color(0xFFF9FBF8),
+    inversePrimary: Color(0xFFA6D5C7),
 
-    // -- Misc --
     shadow: Color(0xFF000000),
     scrim: Color(0xFF000000),
   );
 
-  // -------------------------------------------------------------------------
-  // TEXT THEME
-  // Same dual-font strategy, colors adapted for light backgrounds
-  // -------------------------------------------------------------------------
-  TextTheme get _textTheme => TextTheme(
-    // --- Display (Space Grotesk) ---
-    displayLarge: TextStyle(
-      fontFamily: 'SpaceGrotesk',
-      fontSize: 57,
-      fontWeight: FontWeight.w400,
-      letterSpacing: -0.25,
-      color: colorScheme.onSurface,
-    ),
-    displayMedium: TextStyle(
-      fontFamily: 'SpaceGrotesk',
-      fontSize: 45,
-      fontWeight: FontWeight.w400,
-      color: colorScheme.onSurface,
-    ),
-    displaySmall: TextStyle(
-      fontFamily: 'SpaceGrotesk',
-      fontSize: 36,
-      fontWeight: FontWeight.w400,
-      color: colorScheme.onSurface,
-    ),
-
-    // --- Headline (Space Grotesk) ---
-    headlineLarge: TextStyle(
-      fontFamily: 'SpaceGrotesk',
-      fontSize: 32,
-      fontWeight: FontWeight.w500,
-      color: colorScheme.onSurface,
-    ),
-    headlineMedium: TextStyle(
-      fontFamily: 'SpaceGrotesk',
-      fontSize: 28,
-      fontWeight: FontWeight.w500,
-      color: colorScheme.onSurface,
-    ),
-    headlineSmall: TextStyle(
-      fontFamily: 'SpaceGrotesk',
-      fontSize: 24,
-      fontWeight: FontWeight.w500,
-      color: colorScheme.onSurface,
-    ),
-
-    // --- Title (Manrope) ---
-    titleLarge: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 22,
-      fontWeight: FontWeight.w600,
-      color: colorScheme.onSurface,
-    ),
-    titleMedium: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
-      letterSpacing: 0.15,
-      color: colorScheme.onSurface,
-    ),
-    titleSmall: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 14,
-      fontWeight: FontWeight.w600,
-      letterSpacing: 0.1,
-      color: colorScheme.onSurface,
-    ),
-
-    // --- Body (Manrope) ---
-    bodyLarge: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 16,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.5,
-      color: colorScheme.onSurfaceVariant,
-    ),
-    bodyMedium: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 14,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.25,
-      color: colorScheme.onSurfaceVariant,
-    ),
-    bodySmall: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 12,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.4,
-      color: colorScheme.onSurfaceVariant,
-    ),
-
-    // --- Label (Manrope) ---
-    labelLarge: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 14,
-      fontWeight: FontWeight.w600,
-      letterSpacing: 0.05 * 14,
-      color: colorScheme.onSurface,
-    ),
-    labelMedium: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 12,
-      fontWeight: FontWeight.w600,
-      letterSpacing: 0.5,
-      color: colorScheme.onSurface,
-    ),
-    labelSmall: TextStyle(
-      fontFamily: 'Manrope',
-      fontSize: 11,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.5,
-      color: colorScheme.onSurfaceVariant,
-    ),
-  );
-
-  // -------------------------------------------------------------------------
-  // THEME DATA
-  // -------------------------------------------------------------------------
   @override
   ThemeData getTheme() {
+    final textTheme = ensayoTextTheme(colorScheme);
+    const pill = StadiumBorder();
+    final buttonText = WidgetStatePropertyAll(
+      textTheme.labelLarge!.copyWith(fontSize: 16),
+    );
+    const buttonPadding = WidgetStatePropertyAll(
+      EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+    );
+    final disabledFill = colorScheme.onSurface.withValues(alpha: 0.12);
+    final disabledText = colorScheme.onSurface.withValues(alpha: 0.38);
+
+    WidgetStateProperty<Color?> fill(Color enabled) =>
+        WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled) ? disabledFill : enabled,
+        );
+    WidgetStateProperty<Color?> ink(Color enabled) =>
+        WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled) ? disabledText : enabled,
+        );
+
+    final filledButtonStyle = ButtonStyle(
+      backgroundColor: fill(colorScheme.primary),
+      foregroundColor: ink(colorScheme.onPrimary),
+      elevation: const WidgetStatePropertyAll(0),
+      padding: buttonPadding,
+      minimumSize: const WidgetStatePropertyAll(Size(64, 56)),
+      shape: const WidgetStatePropertyAll(pill),
+      textStyle: buttonText,
+    );
+
+    OutlineInputBorder fieldBorder(Color color, double width) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(EnsayoRadius.large),
+          borderSide: BorderSide(color: color, width: width),
+        );
+
     final customCardStyle = CustomCardStyle(
-      backgroundColor: colorScheme.primaryContainer,
-      titleStyle: _textTheme.titleLarge!.copyWith(
-        fontFamily: 'SpaceGrotesk',
-        color: colorScheme.onPrimaryContainer,
+      backgroundColor: colorScheme.primary,
+      titleStyle: textTheme.headlineLarge!.copyWith(
+        color: colorScheme.onPrimary,
       ),
-      subtitleStyle: _textTheme.bodyMedium!.copyWith(
-        color: colorScheme.onPrimaryContainer,
+      subtitleStyle: textTheme.bodyLarge!.copyWith(
+        color: colorScheme.onPrimary,
       ),
       buttonStyle: OutlinedButton.styleFrom(
         foregroundColor: colorScheme.onPrimaryContainer,
         backgroundColor: colorScheme.primaryContainer,
-        side: BorderSide(color: colorScheme.onPrimaryContainer),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        side: BorderSide.none,
+        minimumSize: const Size(64, 64),
+        padding: const EdgeInsets.symmetric(horizontal: 26),
+        textStyle: textTheme.titleLarge!.copyWith(
+          fontFamily: EnsayoFonts.ui,
+          fontWeight: FontWeight.w600,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(EnsayoRadius.largeIncreased),
+        ),
       ),
-      padding: const EdgeInsets.all(20),
-      borderRadius: BorderRadius.circular(24),
+      padding: const EdgeInsets.all(EnsayoSpacing.xxl),
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(EnsayoRadius.hero),
+        topRight: Radius.circular(EnsayoRadius.hero),
+        bottomRight: Radius.circular(EnsayoRadius.hero),
+        bottomLeft: Radius.circular(EnsayoRadius.large),
+      ),
     );
+
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Manrope',
+      fontFamily: EnsayoFonts.ui,
       colorScheme: colorScheme,
-      textTheme: _textTheme,
-
-      // -- Scaffold --
+      textTheme: textTheme,
       scaffoldBackgroundColor: colorScheme.surface,
 
-      // -- AppBar --
       appBarTheme: AppBarTheme(
-        backgroundColor: colorScheme.surface.withValues(alpha: 0.7),
+        backgroundColor: colorScheme.surface,
         foregroundColor: colorScheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: _textTheme.titleLarge?.copyWith(
-          fontFamily: 'SpaceGrotesk',
-          color: colorScheme.onSurface,
-        ),
+        titleTextStyle: textTheme.titleLarge,
         iconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
         actionsIconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
-        // Ambient shadow: tinted, very low opacity (per spec: 4-8%)
-        shadowColor: const Color(0xFFDEE4E1).withValues(alpha: 0.06),
       ),
 
-      // -- Cards --
+      // Tonal cards: depth comes from the container tier, not shadows.
       cardTheme: CardThemeData(
         color: colorScheme.surfaceContainer,
-        elevation: 12,
+        elevation: 0,
         shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: colorScheme.tertiaryContainer),
-          borderRadius: BorderRadius.circular(24), // xl
+          borderRadius: BorderRadius.circular(EnsayoRadius.extraLarge),
         ),
-        margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 0),
-        clipBehavior: Clip.antiAliasWithSaveLayer,
+        margin: const EdgeInsets.symmetric(vertical: 6),
+        clipBehavior: Clip.antiAlias,
       ),
 
-      // -- Elevated Button --
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.hovered)) {
-              return colorScheme.primary.withValues(alpha: 0.92);
-            }
-            return colorScheme.primary;
-          }),
-          foregroundColor: WidgetStateProperty.all(colorScheme.onPrimary),
-          elevation: WidgetStateProperty.all(0),
-          shadowColor: WidgetStateProperty.all(Colors.transparent),
-          padding: WidgetStateProperty.all(
-            const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          ),
-          shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          ),
-          textStyle: WidgetStateProperty.all(
-            _textTheme.labelLarge?.copyWith(
-              fontFamily: 'Manrope',
-              letterSpacing: 0.05 * 14,
-            ),
-          ),
-        ),
-      ),
+      filledButtonTheme: FilledButtonThemeData(style: filledButtonStyle),
+      elevatedButtonTheme: ElevatedButtonThemeData(style: filledButtonStyle),
 
-      // -- Text Button --
-      textButtonTheme: TextButtonThemeData(
-        style: ButtonStyle(
-          foregroundColor: WidgetStateProperty.all(colorScheme.primary),
-          textStyle: WidgetStateProperty.all(_textTheme.labelLarge),
-          shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          ),
-        ),
-      ),
-
-      // -- Outlined Button (Secondary) --
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.all(
-            colorScheme.surfaceContainerHighest,
-          ),
-          foregroundColor: WidgetStateProperty.all(colorScheme.onSurface),
-          side: WidgetStateProperty.all(
-            BorderSide(
-              color: colorScheme.outlineVariant.withValues(alpha: 0.15),
-              width: 1,
+          foregroundColor: ink(colorScheme.onSurfaceVariant),
+          side: WidgetStateProperty.resolveWith(
+            (s) => BorderSide(
+              color: s.contains(WidgetState.disabled)
+                  ? disabledFill
+                  : colorScheme.outlineVariant,
             ),
           ),
-          shape: WidgetStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          ),
-          textStyle: WidgetStateProperty.all(_textTheme.labelLarge),
+          padding: buttonPadding,
+          minimumSize: const WidgetStatePropertyAll(Size(64, 56)),
+          shape: const WidgetStatePropertyAll(pill),
+          textStyle: buttonText,
         ),
       ),
 
-      // -- Input Fields --
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: ink(colorScheme.primary),
+          shape: const WidgetStatePropertyAll(pill),
+          textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
+        ),
+      ),
+
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: ink(colorScheme.onSurfaceVariant),
+          shape: const WidgetStatePropertyAll(pill),
+        ),
+      ),
+
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: colorScheme.primaryContainer,
+        foregroundColor: colorScheme.onPrimaryContainer,
+        elevation: 1,
+        focusElevation: 1,
+        hoverElevation: 2,
+        highlightElevation: 1,
+        extendedTextStyle: textTheme.titleMedium,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(EnsayoRadius.largeIncreased),
+        ),
+      ),
+
+      // Outlined fields with a floating label, as in the V2 piece form.
       inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: colorScheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide(
-            color: colorScheme.primaryContainer.withValues(alpha: 0.6),
-            width: 1.5,
-          ),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide(color: colorScheme.error, width: 1),
-        ),
-        hintStyle: _textTheme.bodyMedium?.copyWith(
-          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
-        ),
-        labelStyle: _textTheme.bodyMedium?.copyWith(
+        filled: false,
+        border: fieldBorder(colorScheme.outline, 1),
+        enabledBorder: fieldBorder(colorScheme.outline, 1),
+        focusedBorder: fieldBorder(colorScheme.primary, 2),
+        errorBorder: fieldBorder(colorScheme.error, 1),
+        focusedErrorBorder: fieldBorder(colorScheme.error, 2),
+        disabledBorder: fieldBorder(disabledFill, 1),
+        labelStyle: textTheme.bodyLarge!.copyWith(
           color: colorScheme.onSurfaceVariant,
         ),
+        floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+          (s) => textTheme.bodySmall!.copyWith(
+            color: s.contains(WidgetState.error)
+                ? colorScheme.error
+                : s.contains(WidgetState.focused)
+                ? colorScheme.primary
+                : colorScheme.onSurfaceVariant,
+          ),
+        ),
+        hintStyle: textTheme.bodyLarge!.copyWith(color: colorScheme.outline),
+        helperStyle: textTheme.bodySmall,
+        errorStyle: textTheme.bodySmall!.copyWith(color: colorScheme.error),
+        // Long localized hints and errors wrap instead of clipping.
+        hintMaxLines: 2,
+        errorMaxLines: 3,
+        helperMaxLines: 3,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 16,
+          horizontal: EnsayoSpacing.md,
+          vertical: EnsayoSpacing.md,
         ),
       ),
 
-      // -- Bottom Navigation Bar --
+      chipTheme: ChipThemeData(
+        color: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? colorScheme.secondaryContainer
+              : Colors.transparent,
+        ),
+        side: WidgetStateBorderSide.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? BorderSide.none
+              : BorderSide(color: colorScheme.outlineVariant),
+        ),
+        // Plain styles: a WidgetStateTextStyle loses its font when chips
+        // merge it. FilterChip ignores secondaryLabelStyle, so the base label
+        // must read well on both the outlined and the selected fill.
+        labelStyle: textTheme.labelLarge!.copyWith(
+          fontWeight: FontWeight.w500,
+          color: colorScheme.onSurface,
+        ),
+        secondaryLabelStyle: textTheme.labelLarge!.copyWith(
+          fontWeight: FontWeight.w500,
+          color: colorScheme.onSecondaryContainer,
+        ),
+        checkmarkColor: colorScheme.onSecondaryContainer,
+        iconTheme: IconThemeData(color: colorScheme.primary, size: 18),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(EnsayoRadius.small),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      ),
+
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colorScheme.surfaceContainer,
+        indicatorColor: colorScheme.secondaryContainer,
+        indicatorShape: pill,
+        height: 80,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (s) => IconThemeData(
+            size: 24,
+            color: s.contains(WidgetState.selected)
+                ? colorScheme.onSecondaryContainer
+                : colorScheme.onSurfaceVariant,
+          ),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? textTheme.labelMedium!.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurface,
+                )
+              : textTheme.labelMedium!.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+        ),
+      ),
+
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: colorScheme.surfaceContainerLow,
-        selectedItemColor: colorScheme.primary,
+        backgroundColor: colorScheme.surfaceContainer,
+        selectedItemColor: colorScheme.onSecondaryContainer,
         unselectedItemColor: colorScheme.onSurfaceVariant,
         elevation: 0,
         type: BottomNavigationBarType.fixed,
-        selectedLabelStyle: _textTheme.labelSmall,
-        unselectedLabelStyle: _textTheme.labelSmall,
+        selectedLabelStyle: textTheme.labelMedium,
+        unselectedLabelStyle: textTheme.labelMedium,
       ),
 
-      // -- Navigation Bar (M3) --
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: colorScheme.surfaceContainerLow,
-        indicatorColor: colorScheme.primaryContainer,
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return IconThemeData(color: colorScheme.onPrimaryContainer);
-          }
-          return IconThemeData(color: colorScheme.onSurfaceVariant);
-        }),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return _textTheme.labelSmall?.copyWith(color: colorScheme.primary);
-          }
-          return _textTheme.labelSmall;
-        }),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colorScheme.surfaceContainerHigh,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shadowColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(EnsayoRadius.extraLarge),
+        ),
+        titleTextStyle: textTheme.headlineSmall,
+        contentTextStyle: textTheme.bodyMedium!.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
       ),
 
-      // -- Divider --
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colorScheme.surfaceContainerLow,
+        modalBackgroundColor: colorScheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        modalElevation: 0,
+        dragHandleColor: colorScheme.outline,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(EnsayoRadius.extraLarge),
+          ),
+        ),
+      ),
+
+      sliderTheme: SliderThemeData(
+        // ignore: deprecated_member_use
+        year2023: false,
+        activeTrackColor: colorScheme.primary,
+        inactiveTrackColor: colorScheme.secondaryContainer,
+        thumbColor: colorScheme.primary,
+        overlayColor: colorScheme.primary.withValues(alpha: 0.1),
+        valueIndicatorColor: colorScheme.inverseSurface,
+        valueIndicatorTextStyle: textTheme.labelLarge!.copyWith(
+          color: colorScheme.onInverseSurface,
+        ),
+      ),
+
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        // ignore: deprecated_member_use
+        year2023: false,
+        color: colorScheme.primary,
+        linearTrackColor: colorScheme.secondaryContainer,
+        circularTrackColor: colorScheme.secondaryContainer,
+      ),
+
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? colorScheme.onPrimary
+              : colorScheme.outline,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? colorScheme.primary
+              : colorScheme.surfaceContainerHighest,
+        ),
+      ),
+
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? colorScheme.primary : null,
+        ),
+        checkColor: WidgetStatePropertyAll(colorScheme.onPrimary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      ),
+
+      listTileTheme: ListTileThemeData(
+        iconColor: colorScheme.onSurfaceVariant,
+        titleTextStyle: textTheme.titleMedium,
+        subtitleTextStyle: textTheme.bodyMedium!.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: EnsayoSpacing.lg,
+          vertical: EnsayoSpacing.xs,
+        ),
+      ),
+
       dividerTheme: DividerThemeData(
-        color: colorScheme.outlineVariant.withValues(alpha: 0.15),
+        color: colorScheme.outlineVariant,
         thickness: 1,
         space: 1,
       ),
 
-      // -- Chip --
-      chipTheme: ChipThemeData(
-        backgroundColor: colorScheme.surfaceContainerHigh,
-        selectedColor: colorScheme.primaryContainer,
-        labelStyle: _textTheme.labelMedium?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide.none,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      ),
-
-      // -- List Tile --
-      listTileTheme: ListTileThemeData(
-        tileColor: Colors.transparent,
-        iconColor: colorScheme.onSurfaceVariant,
-        titleTextStyle: _textTheme.bodyLarge?.copyWith(
-          color: colorScheme.onSurface,
-        ),
-        subtitleTextStyle: _textTheme.bodyMedium,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-      ),
-
-      // -- Icon --
       iconTheme: IconThemeData(color: colorScheme.onSurfaceVariant, size: 24),
 
-      // -- FAB --
-      floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      ),
-
-      // -- Snackbar --
       snackBarTheme: SnackBarThemeData(
         backgroundColor: colorScheme.inverseSurface,
-        contentTextStyle: _textTheme.bodyMedium?.copyWith(
+        contentTextStyle: textTheme.bodyMedium!.copyWith(
           color: colorScheme.onInverseSurface,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        actionTextColor: colorScheme.inversePrimary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(EnsayoRadius.medium),
+        ),
         behavior: SnackBarBehavior.floating,
         elevation: 0,
       ),
 
-      // -- Custom extensions --
       extensions: [customCardStyle],
     );
   }

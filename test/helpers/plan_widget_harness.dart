@@ -21,9 +21,11 @@ Future<({PlanBloc bloc, GoRouter router})> pumpPlanApp(
   IPlanFacade facade, {
   String initialLocation = '/plan',
   bool settle = true,
+  ThemeData? theme,
+  // Defaults to the 390 pt design width.
+  Size logicalSize = const Size(390, 844),
 }) async {
-  // The 390 pt design width.
-  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.physicalSize = logicalSize * 3;
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
 
@@ -45,7 +47,7 @@ Future<({PlanBloc bloc, GoRouter router})> pumpPlanApp(
     TranslationProvider(
       child: BlocProvider.value(
         value: bloc,
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(routerConfig: router, theme: theme),
       ),
     ),
   );

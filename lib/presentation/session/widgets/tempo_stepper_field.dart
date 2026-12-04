@@ -22,29 +22,52 @@ class TempoStepperField extends StatelessWidget {
               .toString();
         }
 
-        return Row(
-          children: [
-            IconButton(
-              key: const ValueKey('tempo-decrease'),
-              onPressed: () => changeBy(-1),
-              icon: const Icon(Icons.remove),
+        final colors = Theme.of(context).colorScheme;
+        final text = Theme.of(context).textTheme;
+        const none = OutlineInputBorder(borderSide: BorderSide.none);
+        // A pill holding −, the typed tempo and +; errors still show below.
+        return DecoratedBox(
+          decoration: ShapeDecoration(
+            color: colors.surfaceContainerLowest,
+            shape: const StadiumBorder(),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(6),
+            child: Row(
+              children: [
+                IconButton.filledTonal(
+                  key: const ValueKey('tempo-decrease'),
+                  onPressed: () => changeBy(-1),
+                  icon: const Icon(Icons.remove),
+                ),
+                Expanded(
+                  child: ReactiveTextField<String>(
+                    key: const ValueKey('piece-tempo-input'),
+                    formControlName: formControlName,
+                    validationMessages: pieceLogValidationMessages(context.t),
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    textAlign: TextAlign.center,
+                    style: text.headlineSmall,
+                    decoration: InputDecoration(
+                      suffixText: context.t.plan.bpmUnit,
+                      border: none,
+                      enabledBorder: none,
+                      focusedBorder: none,
+                      errorBorder: none,
+                      focusedErrorBorder: none,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                    ),
+                  ),
+                ),
+                IconButton.filledTonal(
+                  key: const ValueKey('tempo-increase'),
+                  onPressed: () => changeBy(1),
+                  icon: const Icon(Icons.add),
+                ),
+              ],
             ),
-            Expanded(
-              child: ReactiveTextField<String>(
-                key: const ValueKey('piece-tempo-input'),
-                formControlName: formControlName,
-                validationMessages: pieceLogValidationMessages(context.t),
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: InputDecoration(suffixText: context.t.plan.bpmUnit),
-              ),
-            ),
-            IconButton(
-              key: const ValueKey('tempo-increase'),
-              onPressed: () => changeBy(1),
-              icon: const Icon(Icons.add),
-            ),
-          ],
+          ),
         );
       },
     );

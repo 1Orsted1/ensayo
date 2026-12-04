@@ -7,16 +7,16 @@
   },
   "nav": {
     "home": "Inicio",
-    "dashboard": "Panel",
     "plan": "Plan",
-    "logs": "Registros",
-    "progress": "Progreso"
+    "progress": "Progreso",
+    "session": "Sesión"
   },
   "home": {
-    "title": "Página de inicio",
+    "title": "Ensayo",
     "quickStart": {
       "title": "Listo para tocar",
-      "subtitle": "Tu enfoque de hoy: destreza técnica"
+      "subtitle": "Tu enfoque de hoy: destreza técnica",
+      "eyebrow": "TU MOMENTO DEL DÍA"
     },
     "recentPieces": {
       "title": "Piezas recientes",
@@ -54,7 +54,10 @@
       "tagsLabel": "ENFOQUES",
       "save": "Guardar pieza",
       "discard": "Descartar cambios",
-      "delete": "Eliminar pieza"
+      "delete": "Eliminar pieza",
+      "helper": "Define los objetivos técnicos y artísticos de tu próximo proyecto musical.",
+      "titleHint": "p. ej. Nocturno en mi bemol mayor",
+      "composerHint": "p. ej. Frédéric Chopin"
     },
     "validation": {
       "titleRequired": "Añade un título",
@@ -79,7 +82,8 @@
       "save": "No se pudo guardar la pieza. Tus cambios siguen aquí.",
       "delete": "No se pudo eliminar la pieza.",
       "retry": "Intentar de nuevo"
-    }
+    },
+    "addPiece": "Agregar pieza"
   },
   "session": {
     "live": "EN VIVO",
@@ -131,19 +135,23 @@
       "log": "No se pudo guardar esta pieza. Tus cambios siguen aquí.",
       "finish": "No se pudo terminar la sesión. Puedes intentarlo de nuevo.",
       "discard": "No se pudo descartar la sesión. Puedes intentarlo de nuevo."
-    }
+    },
+    "activeLogger": "Registro activo"
   },
   "progress": {
-    "title": "Página de progreso"
+    "title": "Progreso"
   },
   "practiceStreak": {
     "title": "Racha de práctica",
-    "subtitle": "Esta es tu oportunidad de mejorar",
     "days": {
       "one": "$count día",
       "other": "$count días"
     },
-    "loadFailure": "No se pudo cargar"
+    "loadFailure": "No se pudo cargar",
+    "unit": {
+      "one": "día",
+      "other": "días"
+    }
   },
   "dailyGoal": {
     "title": "Meta diaria",
@@ -151,7 +159,9 @@
     "editorTitle": "Editar meta diaria",
     "minutesUnit": "min",
     "save": "Guardar",
-    "saveFailure": "No se pudo guardar tu meta."
+    "saveFailure": "No se pudo guardar tu meta.",
+    "progress": "Meta diaria · $percent %",
+    "loadFailure": "No se pudo cargar"
   },
   "logs": {
     "title": "Registros",
@@ -177,7 +187,8 @@
   },
   "metronome": {
     "title": "Metrónomo rápido",
-    "bpm": "$count bpm"
+    "bpm": "$count bpm",
+    "unit": "BPM"
   },
   "quickStartCard": {
     "startSession": "Iniciar sesión",

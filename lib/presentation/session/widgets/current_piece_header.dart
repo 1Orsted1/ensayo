@@ -30,7 +30,12 @@ class CurrentPieceHeader extends StatelessWidget {
         const SizedBox(height: 8),
         Text(piece.title, style: context.textStyle.headlineSmall),
         if (composer != null && composer.isNotEmpty)
-          Text(composer, style: context.textStyle.bodyMedium),
+          Text(
+            composer,
+            style: context.textStyle.bodyMedium?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          ),
         if (piece.tags.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 4),

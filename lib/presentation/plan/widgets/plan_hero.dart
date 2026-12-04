@@ -12,11 +12,11 @@ class PlanHero extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(t.plan.hero, style: context.textStyle.headlineLarge),
-        const Gap(4),
+        Text(t.plan.hero, style: context.textStyle.headlineMedium),
+        const Gap(8),
         Text(
           t.plan.helper,
-          style: context.textStyle.bodySmall?.copyWith(
+          style: context.textStyle.bodyLarge?.copyWith(
             color: context.colorScheme.onSurfaceVariant,
           ),
         ),

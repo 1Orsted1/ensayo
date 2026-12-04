@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:ensayo/domain/session/piece_log.dart';
 import 'package:ensayo/domain/session/piece_mood.dart';
+import 'package:ensayo/i18n/strings.g.dart';
 import 'package:ensayo/presentation/logs/piece_mood_form.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../helpers/logs_widget_harness.dart';
+import '../../helpers/v2_fonts.dart';
 
 void main() {
   late MockISessionFacade facade;
@@ -238,5 +241,58 @@ void main() {
     await tester.tap(moodChip('okay'));
     await tester.pumpAndSettle();
     expect(tester.widget<ButtonStyleButton>(moodRemove).enabled, isTrue);
+  });
+
+  group('with the bundled fonts', () {
+    setUpAll(loadV2Fonts);
+
+    testWidgets('in Spanish at 320 pt with large text the shared picker and '
+        'actions fit, and choosing Orgulloso saves it', (tester) async {
+      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.es));
+      addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final es = AppLocale.es.buildSync();
+
+      await pumpLogsApp(
+        tester,
+        facade,
+        initialLocation: '/logs/7',
+        physicalSize: const Size(320 * 3, 2532),
+      );
+      await tester.tap(pieceLogEdit(1));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      for (final mood in PieceMood.values) {
+        expect(moodChip(mood.name).hitTestable(), findsOneWidget);
+      }
+      expect(find.text(es.session.mood.proud), findsOneWidget);
+      for (final element
+          in find
+              .descendant(
+                of: find.byType(PieceMoodForm),
+                matching: find.byType(RichText),
+              )
+              .evaluate()) {
+        final p = element.renderObject! as RenderParagraph;
+        final text = p.text.toPlainText();
+        expect(p.didExceedMaxLines, isFalse, reason: text);
+        final rect = p.localToGlobal(Offset.zero) & p.size;
+        expect(rect.left, greaterThanOrEqualTo(-0.5), reason: text);
+        expect(rect.right, lessThanOrEqualTo(320.5), reason: text);
+      }
+      for (final action in [moodSave, moodCancel, moodRemove]) {
+        expect(action.hitTestable(), findsOneWidget, reason: '$action');
+      }
+
+      await tester.tap(moodChip('proud'));
+      await tester.pumpAndSettle();
+      await tester.tap(moodSave);
+      await tester.pumpAndSettle();
+      verify(facade.updatePieceMood(logId: 1, mood: PieceMood.proud)).called(1);
+      expect(find.byType(PieceMoodForm), findsNothing);
+      expect(moodText(tester, 1), es.session.mood.proud);
+    });
   });
 }

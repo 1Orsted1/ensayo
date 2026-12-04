@@ -20,7 +20,14 @@ class FinishSessionButton extends StatelessWidget {
               : () => context.read<SessionBloc>().add(
                   const SessionEvent.finishRequested(),
                 ),
-          child: Text(context.t.session.finishSession),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.check_rounded),
+              const SizedBox(width: 8),
+              Flexible(child: Text(context.t.session.finishSession)),
+            ],
+          ),
         );
       },
     );

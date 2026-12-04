@@ -27,6 +27,16 @@ FormGroup buildPieceLogFormGroup(Piece piece) => FormGroup({
   ),
 });
 
+/// Resets [form] in place for [piece], so bound fields keep their controls.
+void resetPieceLogFormGroup(FormGroup form, Piece piece) => form.reset(
+  value: {
+    PieceLogFormFields.mood: null,
+    PieceLogFormFields.note: '',
+    PieceLogFormFields.duration: minPieceMinutes,
+    PieceLogFormFields.tempo: piece.targetBpm?.toString() ?? '',
+  },
+);
+
 final _durationRule = Validators.delegate((control) {
   final error = validateDuration(control.value as int?);
   return error == null ? null : {error.name: true};

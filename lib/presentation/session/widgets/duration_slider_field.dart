@@ -38,11 +38,12 @@ class DurationSliderField extends StatelessWidget {
     int minutes,
   ) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
           '$minutes ${context.t.session.minutesUnit}',
           key: const ValueKey('duration-value'),
-          style: Theme.of(context).textTheme.titleLarge,
+          style: Theme.of(context).textTheme.titleMedium,
         ),
         Slider(
           key: const ValueKey('duration-slider'),
@@ -50,7 +51,14 @@ class DurationSliderField extends StatelessWidget {
           min: minPieceMinutes.toDouble(),
           max: maxPieceMinutes.toDouble(),
           divisions: maxPieceMinutes - minPieceMinutes,
-          onChanged: (value) => control.value = value.round(),
+          onChanged: (value) {
+            // Dirty leaves auto mode (D10); the forced emit rebuilds even when
+            // the value equals the stored placeholder.
+            control
+              ..markAsDirty(emitEvent: false)
+              ..updateValue(value.round(), emitEvent: false)
+              ..updateValueAndValidity();
+          },
         ),
       ],
     );

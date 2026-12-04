@@ -142,6 +142,7 @@ class _PieceFormState extends State<PieceForm> {
     }
 
     final busy = _awaitingResult;
+    final text = context.textStyle;
     final messages = pieceValidationMessages(t);
 
     return BlocListener<PlanBloc, PlanState>(
@@ -149,18 +150,27 @@ class _PieceFormState extends State<PieceForm> {
           previous.actionStatus != current.actionStatus,
       listener: _onActionResult,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            _isEditing ? t.plan.form.editTitle : t.plan.form.addTitle,
-          ),
-        ),
+        // The heading lives in the body, as in the V2 frame.
+        appBar: AppBar(),
         body: ReactiveForm(
           formGroup: form,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Text(
+                  _isEditing ? t.plan.form.editTitle : t.plan.form.addTitle,
+                  style: text.headlineMedium,
+                ),
+                const Gap(8),
+                Text(
+                  t.plan.form.helper,
+                  style: text.bodyLarge?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const Gap(28),
                 ReactiveTextField<String>(
                   key: const ValueKey('piece-title'),
                   formControlName: PieceFormFields.title,
@@ -168,6 +178,8 @@ class _PieceFormState extends State<PieceForm> {
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
                     labelText: t.plan.form.titleLabel,
+                    hintText: t.plan.form.titleHint,
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
                   ),
                 ),
                 const Gap(16),
@@ -178,14 +190,16 @@ class _PieceFormState extends State<PieceForm> {
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
                     labelText: t.plan.form.composerLabel,
+                    hintText: t.plan.form.composerHint,
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
                   ),
                 ),
-                const Gap(24),
+                const Gap(28),
                 SectionLabel(t.plan.form.statusLabel),
                 const StatusChoiceField(
                   formControlName: PieceFormFields.status,
                 ),
-                const Gap(24),
+                const Gap(28),
                 ReactiveTextField<String>(
                   key: const ValueKey('piece-tempo'),
                   formControlName: PieceFormFields.tempo,
@@ -195,15 +209,25 @@ class _PieceFormState extends State<PieceForm> {
                   decoration: InputDecoration(
                     labelText: t.plan.form.tempoLabel,
                     suffixText: t.plan.bpmUnit,
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
                   ),
                 ),
-                const Gap(24),
+                const Gap(28),
                 SectionLabel(t.plan.form.tagsLabel),
                 const FocusTagsField(formControlName: PieceFormFields.tags),
                 const Gap(32),
+                // Save sits above Discard so a failure snackbar never covers
+                // the retry.
                 FilledButton(
                   onPressed: busy ? null : _save,
-                  child: Text(t.plan.form.save),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.check_rounded),
+                      const Gap(8),
+                      Flexible(child: Text(t.plan.form.save)),
+                    ],
+                  ),
                 ),
                 const Gap(8),
                 TextButton(

@@ -1,12 +1,9 @@
 import 'package:ensayo/application/logs/session_log_detail_bloc.dart';
-import 'package:ensayo/application/session/session_bloc.dart';
-import 'package:ensayo/domain/session/session_status.dart';
 import 'package:ensayo/injection.dart';
 import 'package:ensayo/presentation/dashboard/home_screen.dart';
 import 'package:ensayo/presentation/dashboard/progress_screen.dart';
 import 'package:ensayo/presentation/dashboard/scaffold_with_nav_bar.dart';
 import 'package:ensayo/presentation/demo_screen.dart';
-import 'package:ensayo/presentation/logs/logs_screen.dart';
 import 'package:ensayo/presentation/logs/session_log_detail_screen.dart';
 import 'package:ensayo/presentation/plan/piece_form.dart';
 import 'package:ensayo/presentation/plan/plan_screen.dart';
@@ -19,7 +16,7 @@ import 'package:go_router/go_router.dart';
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavKey = GlobalKey<NavigatorState>();
 final _planNavKey = GlobalKey<NavigatorState>();
-final _logsNavKey = GlobalKey<NavigatorState>();
+final _sessionNavKey = GlobalKey<NavigatorState>();
 final _progressNavKey = GlobalKey<NavigatorState>();
 
 /// Public so the navigation test can mount the real routes.
@@ -65,15 +62,6 @@ final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/home',
   routes: [
-    GoRoute(
-      path: '/session',
-      parentNavigatorKey: _rootNavigatorKey,
-      redirect: (context, state) {
-        final status = context.read<SessionBloc>().state.status;
-        return status == SessionStatus.active ? null : '/home';
-      },
-      builder: (context, state) => const ActiveSessionScreen(),
-    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return ScaffoldWithNavBar(navigationShell: navigationShell);
@@ -104,16 +92,18 @@ final appRouter = GoRouter(
             ),
           ],
         ),
+        // Idle shows the start entry; it never starts a session by itself.
         StatefulShellBranch(
-          navigatorKey: _logsNavKey,
+          navigatorKey: _sessionNavKey,
           routes: [
             GoRoute(
-              path: '/logs',
-              builder: (context, state) => const LogsScreen(),
-              routes: logsSubRoutes,
+              path: '/session',
+              builder: (context, state) => const ActiveSessionScreen(),
             ),
           ],
         ),
+        // Logs live inside Progress. `/logs` stays as an alias so old links
+        // and the detail screen's "back to logs" keep working.
         StatefulShellBranch(
           navigatorKey: _progressNavKey,
           routes: [
@@ -126,6 +116,13 @@ final appRouter = GoRouter(
                   builder: (context, state) => const DemoScreen(),
                 ),
               ],
+            ),
+            GoRoute(
+              path: '/logs',
+              redirect: (context, state) =>
+                  state.uri.path == '/logs' ? '/progress' : null,
+              builder: (context, state) => const ProgressScreen(),
+              routes: logsSubRoutes,
             ),
           ],
         ),
