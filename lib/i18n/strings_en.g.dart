@@ -224,6 +224,8 @@ class Translations$progress$en {
 
 	/// en: 'Progress'
 	String get title => 'Progress';
+
+	late final Translations$progress$recap$en recap = Translations$progress$recap$en._(_root);
 }
 
 // Path: practiceStreak
@@ -712,6 +714,54 @@ class Translations$session$failure$en {
 	String get discard => 'Couldn\'t discard the session. You can try again.';
 }
 
+// Path: progress.recap
+class Translations$progress$recap$en {
+	Translations$progress$recap$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'LAST SESSION · $date'
+	String lastSession({required Object date}) => 'LAST SESSION · ${date}';
+
+	/// en: 'Well done!'
+	String get wellDone => 'Well done!';
+
+	/// en: 'CURRENT STREAK'
+	String get currentStreak => 'CURRENT STREAK';
+
+	/// en: 'Total time'
+	String get totalTime => 'Total time';
+
+	/// en: '+$percent% vs avg'
+	String aboveAverage({required Object percent}) => '+${percent}% vs avg';
+
+	/// en: 'Target $minutes min'
+	String target({required Object minutes}) => 'Target ${minutes} min';
+
+	/// en: 'Session flow'
+	String get sessionFlow => 'Session flow';
+
+	/// en: 'FOCUS AREAS'
+	String get focusAreas => 'FOCUS AREAS';
+
+	/// en: '$bpm BPM'
+	String tempo({required Object bpm}) => '${bpm} BPM';
+
+	/// en: 'Weekly activity'
+	String get weeklyActivity => 'Weekly activity';
+
+	/// en: 'This week'
+	String get thisWeek => 'This week';
+
+	/// en: '$day, $minutes min'
+	String dayMinutes({required Object day, required Object minutes}) => '${day}, ${minutes} min';
+
+	/// en: 'Couldn't load your recap.'
+	String get loadFailure => 'Couldn\'t load your recap.';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -817,6 +867,19 @@ extension on Translations {
 			'session.failure.discard' => 'Couldn\'t discard the session. You can try again.',
 			'session.activeLogger' => 'Active logger',
 			'progress.title' => 'Progress',
+			'progress.recap.lastSession' => ({required Object date}) => 'LAST SESSION · ${date}',
+			'progress.recap.wellDone' => 'Well done!',
+			'progress.recap.currentStreak' => 'CURRENT STREAK',
+			'progress.recap.totalTime' => 'Total time',
+			'progress.recap.aboveAverage' => ({required Object percent}) => '+${percent}% vs avg',
+			'progress.recap.target' => ({required Object minutes}) => 'Target ${minutes} min',
+			'progress.recap.sessionFlow' => 'Session flow',
+			'progress.recap.focusAreas' => 'FOCUS AREAS',
+			'progress.recap.tempo' => ({required Object bpm}) => '${bpm} BPM',
+			'progress.recap.weeklyActivity' => 'Weekly activity',
+			'progress.recap.thisWeek' => 'This week',
+			'progress.recap.dayMinutes' => ({required Object day, required Object minutes}) => '${day}, ${minutes} min',
+			'progress.recap.loadFailure' => 'Couldn\'t load your recap.',
 			'practiceStreak.title' => 'Practice streak',
 			'practiceStreak.days' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${count} day', other: '${count} days', ), 
 			'practiceStreak.loadFailure' => 'Couldn\'t load',

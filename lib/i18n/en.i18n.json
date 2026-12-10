@@ -139,7 +139,22 @@
     "activeLogger": "Active logger"
   },
   "progress": {
-    "title": "Progress"
+    "title": "Progress",
+    "recap": {
+      "lastSession": "LAST SESSION · $date",
+      "wellDone": "Well done!",
+      "currentStreak": "CURRENT STREAK",
+      "totalTime": "Total time",
+      "aboveAverage": "+$percent% vs avg",
+      "target": "Target $minutes min",
+      "sessionFlow": "Session flow",
+      "focusAreas": "FOCUS AREAS",
+      "tempo": "$bpm BPM",
+      "weeklyActivity": "Weekly activity",
+      "thisWeek": "This week",
+      "dayMinutes": "$day, $minutes min",
+      "loadFailure": "Couldn't load your recap."
+    }
   },
   "practiceStreak": {
     "title": "Practice streak",

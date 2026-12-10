@@ -139,7 +139,22 @@
     "activeLogger": "Registro activo"
   },
   "progress": {
-    "title": "Progreso"
+    "title": "Progreso",
+    "recap": {
+      "lastSession": "ÚLTIMA SESIÓN · $date",
+      "wellDone": "¡Bien hecho!",
+      "currentStreak": "RACHA ACTUAL",
+      "totalTime": "Tiempo total",
+      "aboveAverage": "+$percent % sobre la media",
+      "target": "Meta $minutes min",
+      "sessionFlow": "Flujo de la sesión",
+      "focusAreas": "ÁREAS DE ENFOQUE",
+      "tempo": "$bpm BPM",
+      "weeklyActivity": "Actividad semanal",
+      "thisWeek": "Esta semana",
+      "dayMinutes": "$day, $minutes min",
+      "loadFailure": "No se pudo cargar tu resumen."
+    }
   },
   "practiceStreak": {
     "title": "Racha de práctica",

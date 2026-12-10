@@ -1,7 +1,7 @@
 import 'package:ensayo/application/logs/session_log_detail_bloc.dart';
 import 'package:ensayo/injection.dart';
 import 'package:ensayo/presentation/dashboard/home_screen.dart';
-import 'package:ensayo/presentation/dashboard/progress_screen.dart';
+import 'package:ensayo/presentation/progress/progress_screen.dart';
 import 'package:ensayo/presentation/dashboard/scaffold_with_nav_bar.dart';
 import 'package:ensayo/presentation/demo_screen.dart';
 import 'package:ensayo/presentation/logs/session_log_detail_screen.dart';

@@ -19,6 +19,7 @@ import 'application/logs/logs_bloc.dart' as _i61;
 import 'application/logs/session_log_detail_bloc.dart' as _i760;
 import 'application/metrics/metrics_cubit.dart' as _i600;
 import 'application/plan/plan_bloc.dart' as _i37;
+import 'application/progress/progress_bloc.dart' as _i622;
 import 'application/session/session_bloc.dart' as _i297;
 import 'application/theme/theme_cubit.dart' as _i309;
 import 'domain/metrics/i_metrics_data_source.dart' as _i864;
@@ -104,6 +105,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i600.MetricsCubit(
         gh<_i159.IMetricsFacade>(),
         gh<_i445.ISessionFacade>(),
+        gh<_i454.Clock>(),
+      ),
+    );
+    gh.factory<_i622.ProgressBloc>(
+      () => _i622.ProgressBloc(
+        gh<_i445.ISessionFacade>(),
+        gh<_i159.IMetricsFacade>(),
         gh<_i454.Clock>(),
       ),
     );
