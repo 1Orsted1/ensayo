@@ -5,7 +5,7 @@ import 'package:ensayo/domain/plan/piece.dart';
 import 'package:ensayo/domain/session/practice_session.dart';
 import 'package:ensayo/i18n/strings.g.dart';
 import 'package:ensayo/presentation/core/app_router.dart';
-import 'package:ensayo/presentation/dashboard/progress_screen.dart';
+import 'package:ensayo/presentation/progress/progress_screen.dart';
 import 'package:ensayo/presentation/session/active_session_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

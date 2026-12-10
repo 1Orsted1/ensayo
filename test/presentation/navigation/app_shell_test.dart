@@ -4,7 +4,7 @@ import 'package:ensayo/domain/session/practice_session.dart';
 import 'package:ensayo/domain/session/session_summary.dart';
 import 'package:ensayo/presentation/core/app_router.dart';
 import 'package:ensayo/presentation/dashboard/home_screen.dart';
-import 'package:ensayo/presentation/dashboard/progress_screen.dart';
+import 'package:ensayo/presentation/progress/progress_screen.dart';
 import 'package:ensayo/presentation/logs/logs_screen.dart';
 import 'package:ensayo/presentation/plan/plan_screen.dart';
 import 'package:ensayo/presentation/session/active_session_screen.dart';

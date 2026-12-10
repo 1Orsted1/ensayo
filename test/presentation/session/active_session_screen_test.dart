@@ -1,5 +1,5 @@
 import 'package:ensayo/domain/plan/piece.dart';
-import 'package:ensayo/presentation/dashboard/progress_screen.dart';
+import 'package:ensayo/presentation/progress/progress_screen.dart';
 import 'package:ensayo/presentation/dashboard/widgets/daily_goal_card.dart';
 import 'package:ensayo/presentation/dashboard/widgets/practice_streak_card.dart';
 import 'package:ensayo/presentation/logs/logs_screen.dart';

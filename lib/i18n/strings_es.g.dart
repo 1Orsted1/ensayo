@@ -152,6 +152,7 @@ class _Translations$progress$es implements Translations$progress$en {
 
 	// Translations
 	@override String get title => 'Progreso';
+	@override late final _Translations$progress$recap$es recap = _Translations$progress$recap$es._(_root);
 }
 
 // Path: practiceStreak
@@ -442,6 +443,28 @@ class _Translations$session$failure$es implements Translations$session$failure$e
 	@override String get discard => 'No se pudo descartar la sesión. Puedes intentarlo de nuevo.';
 }
 
+// Path: progress.recap
+class _Translations$progress$recap$es implements Translations$progress$recap$en {
+	_Translations$progress$recap$es._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String lastSession({required Object date}) => 'ÚLTIMA SESIÓN · ${date}';
+	@override String get wellDone => '¡Bien hecho!';
+	@override String get currentStreak => 'RACHA ACTUAL';
+	@override String get totalTime => 'Tiempo total';
+	@override String aboveAverage({required Object percent}) => '+${percent} % sobre la media';
+	@override String target({required Object minutes}) => 'Meta ${minutes} min';
+	@override String get sessionFlow => 'Flujo de la sesión';
+	@override String get focusAreas => 'ÁREAS DE ENFOQUE';
+	@override String tempo({required Object bpm}) => '${bpm} BPM';
+	@override String get weeklyActivity => 'Actividad semanal';
+	@override String get thisWeek => 'Esta semana';
+	@override String dayMinutes({required Object day, required Object minutes}) => '${day}, ${minutes} min';
+	@override String get loadFailure => 'No se pudo cargar tu resumen.';
+}
+
 /// The flat map containing all translations for locale <es>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -547,6 +570,19 @@ extension on TranslationsEs {
 			'session.failure.discard' => 'No se pudo descartar la sesión. Puedes intentarlo de nuevo.',
 			'session.activeLogger' => 'Registro activo',
 			'progress.title' => 'Progreso',
+			'progress.recap.lastSession' => ({required Object date}) => 'ÚLTIMA SESIÓN · ${date}',
+			'progress.recap.wellDone' => '¡Bien hecho!',
+			'progress.recap.currentStreak' => 'RACHA ACTUAL',
+			'progress.recap.totalTime' => 'Tiempo total',
+			'progress.recap.aboveAverage' => ({required Object percent}) => '+${percent} % sobre la media',
+			'progress.recap.target' => ({required Object minutes}) => 'Meta ${minutes} min',
+			'progress.recap.sessionFlow' => 'Flujo de la sesión',
+			'progress.recap.focusAreas' => 'ÁREAS DE ENFOQUE',
+			'progress.recap.tempo' => ({required Object bpm}) => '${bpm} BPM',
+			'progress.recap.weeklyActivity' => 'Actividad semanal',
+			'progress.recap.thisWeek' => 'Esta semana',
+			'progress.recap.dayMinutes' => ({required Object day, required Object minutes}) => '${day}, ${minutes} min',
+			'progress.recap.loadFailure' => 'No se pudo cargar tu resumen.',
 			'practiceStreak.title' => 'Racha de práctica',
 			'practiceStreak.days' => ({required num n, required Object count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${count} día', other: '${count} días', ), 
 			'practiceStreak.loadFailure' => 'No se pudo cargar',

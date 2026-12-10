@@ -1,5 +1,7 @@
 import 'package:clock/clock.dart';
 import 'package:ensayo/app.dart';
+import 'package:ensayo/application/progress/progress_bloc.dart';
+import 'package:ensayo/presentation/progress/progress_screen.dart';
 import 'package:ensayo/application/logs/logs_bloc.dart';
 import 'package:ensayo/application/logs/session_log_detail_bloc.dart';
 import 'package:ensayo/application/metrics/metrics_cubit.dart';
@@ -169,6 +171,9 @@ Future<EnsayoApp> pumpEnsayoApp(
       () => SessionBloc(session, plan, appClock),
     )
     ..registerLazySingleton<LogsBloc>(() => LogsBloc(session))
+    ..registerFactory<ProgressBloc>(
+      () => ProgressBloc(session, metrics, appClock),
+    )
     ..registerFactory<SessionLogDetailBloc>(
       () => SessionLogDetailBloc(session),
     );
@@ -245,4 +250,22 @@ class _MemoryStorage implements Storage {
 
   @override
   Future<void> close() async {}
+}
+
+/// Progress shows the recap above Logs, and its list only builds what is
+/// near the screen: scroll to the end so the Logs list is visible.
+Future<void> scrollToLogs(WidgetTester tester) async {
+  final scrollable = find
+      .descendant(
+        of: find.byType(ProgressScreen),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+  final position = tester.state<ScrollableState>(scrollable).position;
+  // The end is estimated until the list is built; repeat until it settles.
+  for (var i = 0; i < 5; i++) {
+    position.jumpTo(position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    if (position.pixels == position.maxScrollExtent) break;
+  }
 }

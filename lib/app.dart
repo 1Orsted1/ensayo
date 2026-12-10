@@ -1,6 +1,7 @@
 import 'package:ensayo/application/logs/logs_bloc.dart';
 import 'package:ensayo/application/metrics/metrics_cubit.dart';
 import 'package:ensayo/application/plan/plan_bloc.dart';
+import 'package:ensayo/application/progress/progress_bloc.dart';
 import 'package:ensayo/application/session/session_bloc.dart';
 import 'package:ensayo/application/theme/theme_cubit.dart';
 import 'package:ensayo/domain/session/session_status.dart';
@@ -34,6 +35,10 @@ class App extends StatelessWidget {
           create: (context) =>
               getIt<LogsBloc>()..add(const LogsEvent.started()),
         ),
+        BlocProvider(
+          create: (context) =>
+              getIt<ProgressBloc>()..add(const ProgressEvent.started()),
+        ),
       ],
       child: BlocListener<SessionBloc, SessionState>(
         listenWhen: (previous, current) =>
@@ -42,6 +47,7 @@ class App extends StatelessWidget {
         listener: (context, state) {
           context.read<MetricsCubit>().load();
           context.read<LogsBloc>().add(const LogsEvent.started());
+          context.read<ProgressBloc>().add(const ProgressEvent.started());
         },
         child: BlocBuilder<ThemeCubit, SelectedTheme>(
           builder: (context, selectedTheme) {

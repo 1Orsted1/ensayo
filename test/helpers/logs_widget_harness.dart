@@ -80,7 +80,9 @@ Future<({LogsBloc logs, GoRouter router})> pumpLogsApp(
     routes: [
       GoRoute(
         path: '/logs',
-        builder: (_, _) => const LogsScreen(),
+        // LogsScreen is sliver content; host it the way ProgressScreen does.
+        builder: (_, _) =>
+            const Scaffold(body: CustomScrollView(slivers: [LogsScreen()])),
         routes: logsSubRoutes,
       ),
     ],
