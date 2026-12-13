@@ -1,15 +1,18 @@
+import 'package:ensayo/application/theme/theme_cubit.dart';
 import 'package:ensayo/domain/plan/focus_tag.dart';
 import 'package:ensayo/domain/plan/piece.dart';
 import 'package:ensayo/domain/plan/piece_status.dart';
 import 'package:ensayo/domain/session/piece_log.dart';
 import 'package:ensayo/domain/session/piece_mood.dart';
+import 'package:ensayo/domain/theme/selected_theme.dart';
+import 'package:ensayo/injection.dart';
 import 'package:ensayo/presentation/session/piece_log_form.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../helpers/app_harness.dart';
+import '../../helpers/painted_chip.dart';
 
 const _nocturne = Piece(
   id: 1,
@@ -122,25 +125,50 @@ void main() {
 
     await tapVisible(tester, moodChip('calm'));
     final colors = Theme.of(tester.element(chips.first)).colorScheme;
-    Color? labelColor(String mood, String label) => tester
-        .renderObject<RenderParagraph>(
-          find.descendant(of: moodChip(mood), matching: find.text(label)),
-        )
-        .text
-        .style
-        ?.color;
-
     final calm = tester.widget<ChoiceChip>(moodChip('calm'));
     expect(calm.selected, isTrue);
-    expect(calm.selectedColor, colors.primary);
-    expect(labelColor('calm', en.session.mood.calm), colors.onPrimary);
+    expect(paintedChipFill(tester, moodChip('calm')), colors.primary);
+    expect(
+      chipLabelColor(tester, moodChip('calm'), en.session.mood.calm),
+      colors.onPrimary,
+    );
     final okay = tester.widget<ChoiceChip>(moodChip('okay'));
     expect(okay.selected, isFalse);
-    expect(labelColor('okay', en.session.mood.okay), isNot(colors.onPrimary));
-    // The unselected fill must differ from the chosen one.
-    final unselectedFill = Theme.of(
+    expect(
+      chipLabelColor(tester, moodChip('okay'), en.session.mood.okay),
+      isNot(colors.onPrimary),
+    );
+    // The unselected chips keep the theme's own fill.
+    final themeFill = Theme.of(
       tester.element(chips.first),
     ).chipTheme.color?.resolve(<WidgetState>{});
-    expect(unselectedFill, isNot(colors.primary));
+    expect(paintedChipFill(tester, moodChip('okay')), themeFill);
+    expect(themeFill, isNot(colors.primary));
   });
+
+  for (final theme in SelectedTheme.values) {
+    testWidgets('the chosen mood label and icon are readable on the painted '
+        'fill (${theme.name})', (tester) async {
+      await pumpEnsayoApp(
+        tester,
+        session: session,
+        plan: plan,
+        metrics: metrics,
+      );
+      getIt<ThemeCubit>().setTheme(theme);
+      await tester.pumpAndSettle();
+      await startFromDashboard(tester);
+
+      final chip = moodChip('inspired');
+      await tapVisible(tester, chip);
+
+      final fill = paintedChipFill(tester, chip);
+      final label = chipLabelColor(tester, chip, en.session.mood.inspired);
+      expect(contrastRatio(label, fill), greaterThanOrEqualTo(4.5));
+      expect(
+        contrastRatio(chipIconColor(tester, chip), fill),
+        greaterThanOrEqualTo(4.5),
+      );
+    });
+  }
 }
