@@ -54,6 +54,7 @@ Future<({LogsBloc logs, GoRouter router})> pumpLogsApp(
   String initialLocation = '/logs',
   bool settle = true,
   Size physicalSize = const Size(1170, 2532),
+  ThemeData? theme,
 }) async {
   // Defaults to the 390 pt design width.
   tester.view.physicalSize = physicalSize;
@@ -93,7 +94,7 @@ Future<({LogsBloc logs, GoRouter router})> pumpLogsApp(
     TranslationProvider(
       child: BlocProvider.value(
         value: logs,
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(theme: theme, routerConfig: router),
       ),
     ),
   );

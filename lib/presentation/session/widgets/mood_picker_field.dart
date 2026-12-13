@@ -22,9 +22,14 @@ class MoodPickerField extends StatelessWidget {
               ChoiceChip(
                 key: ValueKey('mood-${mood.name}'),
                 selected: control.value == mood,
-                // The chosen mood is the logger's one strong accent.
                 showCheckmark: false,
-                selectedColor: Theme.of(context).colorScheme.primary,
+                // The chosen mood is the logger's one strong accent. Not
+                // `selectedColor`: the theme's chip `color` overrides it.
+                color: control.value == mood
+                    ? WidgetStatePropertyAll(
+                        Theme.of(context).colorScheme.primary,
+                      )
+                    : null,
                 labelStyle: control.value == mood
                     ? TextStyle(color: Theme.of(context).colorScheme.onPrimary)
                     : null,

@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../helpers/app_harness.dart';
+import '../../helpers/painted_chip.dart';
 import '../../helpers/v2_fonts.dart';
 
 const _nocturne = Piece(id: 1, title: 'Nocturne', targetBpm: 72);
@@ -375,7 +376,7 @@ void main() {
     expect(colors.brightness, Brightness.dark);
     final proud = tester.widget<ChoiceChip>(moodChip('proud'));
     expect(proud.selected, isTrue);
-    expect(proud.selectedColor, colors.primary);
+    expect(paintedChipFill(tester, moodChip('proud')), colors.primary);
     final label = tester.renderObject<RenderParagraph>(
       find.descendant(
         of: moodChip('proud'),

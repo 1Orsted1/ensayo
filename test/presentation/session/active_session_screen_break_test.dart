@@ -797,5 +797,73 @@ void main() {
       }
       expect(errors.map((e) => e.exceptionAsString()), isEmpty);
     });
+
+    // An unscrolled sheet is capped at 9/16 of the height left by the system
+    // bars; without their insets the first two sizes would just fit.
+    for (final (size, scale, statusBar, systemNav) in const [
+      (Size(320, 711), 1.3, 24.0, 48.0),
+      (Size(375, 667), 1.35, 20.0, 0.0),
+      (Size(320, 568), 2.0, 20.0, 0.0),
+    ]) {
+      testWidgets('every leave sheet action is reachable and works in Spanish '
+          '(${size.width.toInt()}x${size.height.toInt()}, text x$scale)', (
+        tester,
+      ) async {
+        final es = (await mount(tester, (
+          spanish: true,
+          dark: false,
+          width: size.width,
+          scale: scale,
+        ))).buildSync();
+        final insets = FakeViewPadding(
+          top: statusBar * 3,
+          bottom: systemNav * 3,
+        );
+        tester.view
+          ..physicalSize = size * 3
+          ..padding = insets
+          ..viewPadding = insets;
+        await tester.pumpAndSettle();
+
+        Future<void> leaveWith(Finder action) async {
+          await pressBack(tester);
+          expect(find.text(es.session.leave.title), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: 'sheet layout');
+          // The tab bar stays below the sheet, so the sheet's own edge is
+          // the limit, not the screen's.
+          final bottom = tester.getRect(find.byType(BottomSheet)).bottom;
+          if (tester.getRect(action).bottom > bottom) {
+            await tester.drag(
+              find.byType(BottomSheet),
+              Offset(0, -size.height),
+            );
+            await tester.pumpAndSettle();
+          }
+          expect(
+            tester.getRect(action).bottom,
+            lessThanOrEqualTo(bottom),
+            reason: '$action cut off',
+          );
+          expect(action.hitTestable(), findsOneWidget);
+          await tester.tap(action);
+          await tester.pumpAndSettle();
+          expect(find.text(es.session.leave.title), findsNothing);
+        }
+
+        await leaveWith(_keepPracticing);
+        expect(find.byType(ActiveSessionScreen), findsOneWidget);
+
+        await leaveWith(_leaveDiscard);
+        expect(find.text(es.session.discardDialog.title), findsOneWidget);
+        await tester.tap(_discardCancel);
+        await tester.pumpAndSettle();
+        verifyNever(session.discardSession(any));
+        verifyNever(session.finishSession(any, any));
+
+        await leaveWith(find.byKey(const ValueKey('leave-finish-button')));
+        verify(session.finishSession(1, any)).called(1);
+        expect(find.byType(ActiveSessionScreen), findsNothing);
+      });
+    }
   });
 }

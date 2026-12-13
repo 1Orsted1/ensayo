@@ -10,6 +10,7 @@ class LeaveSessionSheet extends StatelessWidget {
     return showModalBottomSheet<LeaveSessionAction>(
       context: context,
       useSafeArea: true,
+      isScrollControlled: true,
       builder: (_) => const LeaveSessionSheet(),
     );
   }
@@ -17,7 +18,8 @@ class LeaveSessionSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    return Padding(
+    // Scrolls so large text can't push the buttons out of reach.
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
